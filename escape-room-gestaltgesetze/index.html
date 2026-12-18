@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escape Room Gestaltgesetze</title>
+<meta name="claude:search" content="Digitaler Escape Room zu den Gestaltgesetzen für den Unterricht in Gestaltungstechnik, ausgelegt auf 45 Minuten. Teams lösen sieben Rätsel zu Nähe, Ähnlichkeit, Geschlossenheit, Kontinuität, Figur-Grund, Alltagsbeispielen und Prägnanz und sammeln Buchstaben für ein Lösungswort. Eine Lehreransicht bietet Klassentimer, Punktetafel und Lösungen. Schlichter Bauhaus-Look in Schwarz, Weiß, Rot, Gelb und Blau.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#141414);--card:light-dark(#fff,#1f1f1f);--ink:light-dark(#111,#f1efe9);--mute:light-dark(#5c5a55,#a9a59c);--line:light-dark(#111,#f1efe9);--red:#e63312;--yel:#ffc400;--blue:light-dark(#1747c9,#5b86ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:900;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(26px,4vw,36px)}
+button,input,select{font:inherit;font-size:16px}
+button{min-height:44px;padding:0 18px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;cursor:pointer;border-radius:0}
+button.go{background:var(--ink);color:var(--bg)}button.red{background:var(--red);border-color:var(--red);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+input,select{min-height:44px;padding:0 12px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{border-bottom:3px solid var(--line);background:var(--card)}
+header .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;min-height:64px}
+.logo{display:flex;gap:6px;align-items:center;font-weight:900}
+.logo i{display:block;width:18px;height:18px}
+.top-r{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#clock{font-weight:900;font-size:22px;font-variant-numeric:tabular-nums}
+#teamTag{font-weight:800;padding:4px 10px;color:#fff}
+</style>
+<header><div class="wrap">
+  <div class="logo"><i style="background:var(--red);border-radius:50%"></i><i style="background:var(--yel)"></i><i style="background:var(--blue);clip-path:polygon(50% 0,100% 100%,0 100%)"></i>&nbsp;Escape Room · Gestaltgesetze</div>
+  <div class="top-r">
+    <span id="teamTag" class="hidden"></span>
+    <span id="clock" class="hidden">45:00</span>
+    <button id="btnTeacher">Lehreransicht</button>
+  </div>
+</div></header>
+
+<!-- START -->
+<style>
+#start{background:var(--card)}
+#start .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;padding-block:40px}
+@media(max-width:820px){#start .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero svg{width:100%;height:auto;display:block}
+.lead{font-size:18px;color:var(--mute);max-width:60ch}
+.form{display:grid;gap:12px;margin-top:20px;max-width:440px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}
+.swatches button{width:44px;padding:0}
+.swatches button[aria-pressed=true]{outline:4px solid var(--ink);outline-offset:2px}
+.meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:22px;font-weight:800}
+.meta b{display:block;font-size:30px;font-weight:900}
+</style>
+<section id="start"><div class="wrap">
+  <div>
+    <h1>Entkommt dem Labor der Wahrnehmung</h1>
+    <p class="lead">Euer Auge ist eingesperrt. Sieben Räume, sieben Gestaltgesetze: Jeder gelöste Raum gibt euch einen Buchstaben. Aus allen Buchstaben bildet ihr das Lösungswort, das die letzte Tür öffnet. Ihr habt 45 Minuten.</p>
+    <form class="form" id="teamForm">
+      <label for="teamName"><b>Teamname</b></label>
+      <input id="teamName" maxlength="24" placeholder="z. B. Team Bauhaus" autocomplete="off" required>
+      <b>Teamfarbe</b>
+      <div class="swatches" id="swatches"></div>
+      <button class="go" type="submit">Escape Room starten</button>
+    </form>
+    <div class="meta"><span><b>7</b>Räume</span><span><b>45</b>Minuten</span><span><b>2</b>Tipps pro Raum</span></div>
+  </div>
+  <div class="hero" aria-hidden="true">
+    <svg viewBox="0 0 520 440">
+      <rect width="520" height="440" fill="var(--yel)"/>
+      <g id="heroKanizsa"></g>
+      <g fill="var(--ink)">
+        <circle cx="60" cy="390" r="9"/><circle cx="84" cy="390" r="9"/><circle cx="60" cy="414" r="9"/><circle cx="84" cy="414" r="9"/>
+        <circle cx="150" cy="390" r="9"/><circle cx="174" cy="390" r="9"/><circle cx="150" cy="414" r="9"/><circle cx="174" cy="414" r="9"/>
+      </g>
+      <path d="M300 400 C360 340, 420 460, 490 380" fill="none" stroke="var(--blue)" stroke-width="10" stroke-linecap="round"/>
+      <rect x="400" y="30" width="80" height="80" fill="none" stroke="var(--ink)" stroke-width="8"/>
+      <circle cx="400" cy="110" r="42" fill="none" stroke="var(--red)" stroke-width="8"/>
+    </svg>
+  </div>
+</div></section>
+
+<!-- GAME -->
+<style>
+#game{padding-block:26px 60px}
+.rail{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin-bottom:24px}
+.rail button{padding:0;min-height:58px;display:grid;place-items:center;line-height:1.1;font-size:13px}
+.rail button b{font-size:22px;font-weight:900}
+.rail button.done{background:var(--ink);color:var(--bg)}
+.rail button.cur{outline:4px solid var(--red);outline-offset:-4px}
+.rail button:disabled{opacity:.35;cursor:not-allowed}
+.room{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);border:3px solid var(--line);background:var(--card)}
+@media(max-width:860px){.room{grid-template-columns:minmax(0,1fr)}}
+.stage{border-right:3px solid var(--line);background:#fff;display:grid;place-items:center;padding:16px}
+@media(max-width:860px){.stage{border-right:0;border-bottom:3px solid var(--line)}}
+.stage svg{width:100%;height:auto;max-height:440px;display:block}
+.panel{padding:24px;display:flex;flex-direction:column;gap:14px}
+.law{display:inline-block;background:var(--red);color:#fff;font-weight:800;padding:3px 10px;align-self:flex-start}
+.story{color:var(--mute);margin:0}
+.q{font-weight:800;font-size:19px;margin:0}
+.ans{display:flex;gap:10px;flex-wrap:wrap}
+.ans input{flex:1 1 140px}
+.choices{display:grid;gap:8px}
+.choices button{text-align:left;font-weight:600;padding:10px 14px}
+.match{display:grid;gap:12px}
+.match label{display:grid;gap:6px;font-weight:600}
+.msg{font-weight:800;min-height:1.5em;margin:0}
+.msg.bad{color:var(--red)}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.hints{border-top:2px solid var(--line);padding-top:12px;display:grid;gap:8px}
+.hints p{margin:0;background:light-dark(#fff6d6,#3a3210);padding:8px 12px}
+.solved{background:var(--ink);color:var(--bg);padding:18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+.solved .L{font-size:64px;font-weight:900;line-height:1;background:var(--yel);color:#111;width:84px;height:84px;display:grid;place-items:center}
+.solved p{margin:0}
+</style>
+<section id="game" class="hidden"><div class="wrap">
+  <nav class="rail" id="rail" aria-label="Räume"></nav>
+  <div id="roomBox"></div>
+</div></section>
+
+<!-- TEACHER -->
+<style>
+#teacher{padding-block:26px 60px}
+.tgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media(max-width:860px){.tgrid{grid-template-columns:minmax(0,1fr)}}
+.box{border:3px solid var(--line);background:var(--card);padding:20px}
+.big{font-size:clamp(64px,12vw,128px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.plan{display:grid;gap:4px;margin-top:16px}
+.plan div{display:grid;grid-template-columns:90px minmax(0,1fr);gap:10px;align-items:center}
+.plan span{display:block;height:26px;color:#fff;font-weight:800;font-size:13px;padding:4px 8px;white-space:nowrap;overflow:hidden}
+table{border-collapse:collapse;width:100%}
+th,td{border-bottom:2px solid var(--line);padding:6px 4px;text-align:center}
+th:first-child,td:first-child{text-align:left}
+td button{min-height:36px;width:36px;padding:0}
+td button.on{background:var(--ink);color:var(--bg)}
+.sol{display:grid;gap:8px}
+.sol div{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;border-bottom:1px solid var(--mute);padding-bottom:6px}
+.sol b.L{background:var(--yel);color:#111;text-align:center}
+.lock{max-width:420px;margin:40px auto;display:grid;gap:12px}
+.note{font-size:13px;color:var(--mute)}
+.scroll{overflow-x:auto}
+</style>
+<section id="teacher" class="hidden"><div class="wrap">
+  <div id="lockBox" class="lock box">
+    <h2>Lehreransicht</h2>
+    <label for="pin">PIN eingeben</label>
+    <input id="pin" inputmode="text" autocomplete="off">
+    <div class="row"><button class="go" id="pinGo">Öffnen</button><button id="pinBack">Zurück</button></div>
+    <p class="msg bad" id="pinMsg"></p>
+    <p class="note">Voreingestellte PIN: GG26. Sie hält nur neugierige Blicke ab und ist kein echter Schutz.</p>
+  </div>
+  <div id="tBody" class="hidden">
+    <div class="row" style="justify-content:space-between;margin-bottom:16px"><h2 style="margin:0">Lehreransicht · GG26</h2><button id="tBack">Zur Schülerseite</button></div>
+    <div class="tgrid">
+      <div class="box">
+        <h3>Klassentimer</h3>
+        <div class="big" id="tClock">45:00</div>
+        <div class="row" style="margin-top:12px"><button class="go" id="tStart">Start</button><button id="tReset">Zurücksetzen</button></div>
+        <div class="plan" id="plan"></div>
+      </div>
+      <div class="box">
+        <h3>Teams</h3>
+        <form class="row" id="addTeam"><input id="newTeam" placeholder="Teamname" maxlength="24" style="flex:1 1 160px"><button class="go" type="submit">Hinzufügen</button></form>
+        <p class="note">Teams melden euch den Buchstaben eines gelösten Raums. Tippt dann das Feld an.</p>
+        <div class="scroll"><table id="board"></table></div>
+      </div>
+      <div class="box" style="grid-column:1/-1">
+        <h3>Lösungen und Buchstaben</h3>
+        <div class="sol" id="sol"></div>
+        <p class="note" style="margin-top:12px">Lösungswort: <b>GESTALT</b>. Jeder genutzte Tipp kostet ein Team eine Minute.</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<script>
+{
+const COLORS=['#e63312','#1747c9','#111111','#0f8a5f','#c2185b','#e08a00'];
+const PIN='GG26';
+const LS='gg26-escape-v1';
+const TOTAL=45*60;
+
+/* ---------- SVG builders ---------- */
+const kanizsa=(cx,cy,R,r,fill)=>{
+  const V=[0,1,2].map(i=>{const a=-Math.PI/2+i*2*Math.PI/3;return[cx+R*Math.cos(a),cy+R*Math.sin(a)]});
+  let s='';
+  V.forEach((v,i)=>{
+    const o=V.filter((_,j)=>j!==i);
+    let a1=Math.atan2(o[0][1]-v[1],o[0][0]-v[0]),a2=Math.atan2(o[1][1]-v[1],o[1][0]-v[0]);
+    let d=(a2-a1+4*Math.PI)%(2*Math.PI);
+    if(Math.abs(d-Math.PI/3)>.01){[a1,a2]=[a2,a1]}
+    const p=a=>`${(v[0]+r*Math.cos(a)).toFixed(1)} ${(v[1]+r*Math.sin(a)).toFixed(1)}`;
+    s+=`<path d="M${v[0].toFixed(1)} ${v[1].toFixed(1)} L${p(a2)} A${r} ${r} 0 1 1 ${p(a1)} Z" fill="${fill}"/>`;
+  });
+  return s;
+};
+const svgNaehe=()=>{
+  const C=[[130,110],[420,100],[150,300],[440,290]];
+  const off=[[0,0],[28,6],[-22,22],[8,34],[-30,-14],[32,38]];
+  let s='<svg viewBox="0 0 600 400"><rect width="600" height="400" fill="#fff"/>';
+  C.forEach((c,k)=>off.forEach(([x,y],i)=>{s+=`<circle cx="${c[0]+x+(k%2?6:-4)*(i%2)}" cy="${c[1]+y}" r="11" fill="#111"/>`}));
+  return s+'</svg>';
+};
+const svgAehnl=()=>{
+  const P=['11111','00001','00010','00100','00100','00100','00100'];
+  let s='<svg viewBox="0 0 600 420"><rect width="600" height="420" fill="#fff"/>';
+  for(let r=0;r<7;r++)for(let c=0;c<9;c++){
+    const x=60+c*60,y=40+r*56,inD=c>=2&&c<=6&&P[r][c-2]==='1';
+    s+=inD?`<rect x="${x-15}" y="${y-15}" width="30" height="30" fill="#111"/>`:`<circle cx="${x}" cy="${y}" r="16" fill="#111"/>`;
+  }
+  return s+'</svg>';
+};
+const svgGeschl=()=>`<svg viewBox="0 0 600 420"><rect width="600" height="420" fill="#fff"/>${kanizsa(300,235,175,58,'#111')}</svg>`;
+const svgKont=()=>{
+  const L=[['A',70,'M40 70 C260 70, 300 330, 560 330'],['B',200,'M40 200 C240 200, 340 70, 560 70'],['C',330,'M40 330 C260 330, 320 200, 560 200']];
+  let s='<svg viewBox="0 0 600 400"><rect width="600" height="400" fill="#fff"/>';
+  L.forEach(([n,y,d])=>{s+=`<path d="${d}" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round"/><text x="12" y="${y+9}" font-size="28" font-weight="900" font-family="Archivo,sans-serif" fill="#e63312">${n}</text>`});
+  [['1',70],['2',200],['3',330]].forEach(([n,y])=>{s+=`<text x="572" y="${y+9}" font-size="28" font-weight="900" font-family="Archivo,sans-serif" fill="#1747c9">${n}</text>`});
+  return s+'</svg>';
+};
+const svgFigur=()=>`<svg viewBox="0 0 600 420"><defs><pattern id="st" width="600" height="24" patternUnits="userSpaceOnUse"><rect width="600" height="13" fill="#111"/></pattern><mask id="mk"><rect width="600" height="420" fill="#fff"/><text x="300" y="370" text-anchor="middle" font-size="420" font-weight="900" font-family="Archivo,sans-serif" fill="#000">5</text></mask></defs><rect width="600" height="420" fill="#fff"/><rect width="600" height="420" fill="url(#st)" mask="url(#mk)"/></svg>`;
+const svgAlltag=()=>`<svg viewBox="0 0 600 400"><rect width="600" height="400" fill="#fff"/><rect x="30" y="30" width="540" height="56" fill="none" stroke="#111" stroke-width="4"/><g fill="#111"><rect x="50" y="50" width="70" height="16"/><rect x="134" y="50" width="70" height="16"/><rect x="218" y="50" width="70" height="16"/><rect x="420" y="50" width="56" height="16" fill="#1747c9"/><rect x="486" y="50" width="64" height="16" fill="#1747c9"/></g><g fill="#bbb"><rect x="30" y="120" width="320" height="12"/><rect x="30" y="144" width="300" height="12"/><rect x="30" y="168" width="330" height="12"/><rect x="30" y="192" width="280" height="12"/></g><rect x="120" y="144" width="80" height="12" fill="#1747c9"/><rect x="200" y="192" width="70" height="12" fill="#1747c9"/><g transform="translate(400 120)">${kanizsa(80,110,78,30,'#e63312')}</g><g transform="translate(40 240)"><rect width="300" height="130" fill="#111"/><path d="M60 30 h70 v20 h-50 v20 h40 v20 h-40 v40 h-20z M150 30 h70 v20 h-50 v20 h40 v20 h-40 v20 h50 v20 h-70z" fill="#fff"/></g></svg>`;
+const svgPraeg=()=>`<svg viewBox="0 0 600 420"><rect width="600" height="420" fill="#fff"/><rect x="150" y="90" width="200" height="200" fill="none" stroke="#111" stroke-width="10"/><circle cx="360" cy="270" r="115" fill="none" stroke="#111" stroke-width="10"/></svg>`;
+
+/* ---------- Rooms ---------- */
+const LAWS=['Nähe','Ähnlichkeit','Geschlossenheit','Kontinuität','Figur-Grund','Prägnanz'];
+const ROOMS=[
+ {law:'Nähe',title:'Raum 1 · Der Punktesaal',svg:svgNaehe,story:'Der Boden ist mit Punkten übersät. Alle sind gleich groß und gleich schwarz.',q:'Wie viele Gruppen nehmt ihr wahr? (Zählt nicht die Punkte.)',type:'text',ans:['4','vier'],letter:'T',
+  hints:['Achtet auf die Abstände zwischen den Punkten, nicht auf die Punkte selbst.','Elemente, die nah beieinander liegen, fasst das Auge zusammen. Zählt die Haufen.'],
+  explain:'Gesetz der Nähe: Elemente mit geringem Abstand werden als zusammengehörig wahrgenommen.'},
+ {law:'Ähnlichkeit',title:'Raum 2 · Das Raster',svg:svgAehnl,story:'An der Wand hängt ein Raster aus Kreisen. Einige Felder sehen anders aus.',q:'Welche Ziffer bilden die abweichenden Elemente?',type:'text',ans:['7','sieben'],letter:'A',
+  hints:['Alle Formen haben dieselbe Farbe. Unterscheidet nach der Form.','Betrachtet nur die Quadrate und lest sie wie eine große Ziffer.'],
+  explain:'Gesetz der Ähnlichkeit: Gleich aussehende Elemente (Form, Farbe, Größe) werden als Gruppe gesehen.'},
+ {law:'Geschlossenheit',title:'Raum 3 · Die unsichtbare Form',svg:svgGeschl,story:'Drei angebissene Scheiben. Dazwischen leuchtet etwas, das niemand gezeichnet hat.',q:'Welche Form seht ihr, obwohl sie gar nicht gezeichnet ist?',type:'choice',opts:['Ein Kreis','Ein Dreieck','Ein Stern','Ein Sechseck'],ans:['Ein Dreieck'],letter:'G',
+  hints:['Verbindet in Gedanken die Kanten der Ausschnitte.','Wie viele Ecken hat die Form, die vor den Scheiben zu liegen scheint?'],
+  explain:'Gesetz der Geschlossenheit: Unser Auge ergänzt unvollständige Figuren zu geschlossenen Formen (Kanizsa-Dreieck).'},
+ {law:'Kontinuität',title:'Raum 4 · Das Kabelgewirr',svg:svgKont,story:'Drei Kabel laufen durch den Raum und kreuzen sich. Nur das Kabel von Anschluss A führt zum Ausgang.',q:'Bei welchem Ausgang kommt das Kabel von A heraus?',type:'choice',opts:['Ausgang 1','Ausgang 2','Ausgang 3'],ans:['Ausgang 3'],letter:'E',
+  hints:['Folgt der Linie mit dem Finger, ohne an Kreuzungen abzubiegen.','Linien laufen im Auge möglichst glatt weiter. Knicke vermeidet es.'],
+  explain:'Gesetz der Kontinuität (guten Fortsetzung): Linien werden so gesehen, wie sie am glattesten weiterlaufen.'},
+ {law:'Figur-Grund',title:'Raum 5 · Das Streifenfenster',svg:svgFigur,story:'Ein Fenster voller Streifen. Wer genau hinsieht, erkennt, was in der Lücke steht.',q:'Welche Ziffer versteckt sich im Bild?',type:'text',ans:['5','fünf','fuenf'],letter:'L',
+  hints:['Schaut nicht auf die Streifen, sondern auf die weiße Fläche ohne Streifen.','Tretet einen Schritt zurück oder kneift die Augen zusammen.'],
+  explain:'Figur-Grund-Gesetz: Wir trennen ein Bild in Figur und Hintergrund. Hier wird die Lücke zur Figur.'},
+ {law:'Alltag',title:'Raum 6 · Das Archiv',svg:svgAlltag,story:'Im Archiv liegen Beispiele aus echter Gestaltung. Ordnet jedes dem passenden Gesetz zu.',q:'Welches Gestaltgesetz steckt jeweils dahinter?',type:'match',
+  items:[['Im Menü einer Website stehen „Login“ und „Registrieren“ eng beieinander, mit Abstand zu den übrigen Links.','Nähe'],['Alle Links im Fließtext sind blau gefärbt.','Ähnlichkeit'],['Im Logo des WWF ist der Panda nur durch einzelne schwarze Flächen angedeutet.','Geschlossenheit'],['Im FedEx-Logo entdeckt man zwischen E und x einen weißen Pfeil.','Figur-Grund']],letter:'S',
+  hints:['Zwei Gesetze bleiben übrig, sie sind Ablenkung.','Beim Pfeil im Logo wird der Zwischenraum zur Form. Beim Panda ergänzt das Auge fehlende Linien.'],
+  explain:'Gestaltgesetze sind überall: in Webseiten, Logos, Plakaten und Leitsystemen.'},
+ {law:'Prägnanz',title:'Raum 7 · Die letzte Figur',svg:svgPraeg,story:'Vor der Tür hängt eine Figur aus Linien.',q:'Wie nimmt das Auge diese Figur am ehesten wahr?',type:'choice',opts:['Als drei getrennte, unregelmäßige Flächen','Als eine einzige, komplizierte Form','Als Kreis und Quadrat, die sich überlagern','Als Spirale'],ans:['Als Kreis und Quadrat, die sich überlagern'],letter:'T',
+  hints:['Das Auge sucht die einfachste Erklärung.','Welche zwei Grundformen erkennt ihr?'],
+  explain:'Gesetz der Prägnanz (guten Gestalt): Wir sehen Formen so einfach und regelmäßig wie möglich.'}
+];
+
+/* ---------- State ---------- */
+const fresh=()=>({team:null,solved:{},hints:{},cur:0,done:false,finished:null,view:'start',tTeams:[],tTimer:{run:false,left:TOTAL,at:0},unlocked:false});
+let S=fresh();
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=t=>String(t).trim().toLowerCase().replace(/\s+/g,' ');
+const fmt=s=>{s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+let pickColor=COLORS[0];
+
+$('heroKanizsa').innerHTML=kanizsa(200,220,150,52,'var(--ink)');
+$('swatches').innerHTML=COLORS.map((c,i)=>`<button type="button" style="background:${c};border-color:${c}" aria-label="Farbe ${i+1}" aria-pressed="${i===0}" data-c="${c}"></button>`).join('');
+$('swatches').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pickColor=b.dataset.c;[...$('swatches').children].forEach(x=>x.setAttribute('aria-pressed',x===b))});
+
+const teamLeft=()=>{if(!S.team)return TOTAL;const end=S.finished||Date.now();const pen=Object.values(S.hints).reduce((a,b)=>a+b,0)*60;return TOTAL-(end-S.team.start)/1000-pen};
+
+function show(v){
+  S.view=v;
+  $('start').classList.toggle('hidden',v!=='start');
+  $('game').classList.toggle('hidden',v!=='game');
+  $('teacher').classList.toggle('hidden',v!=='teacher');
+  const inT=v==='teacher';
+  $('btnTeacher').classList.toggle('hidden',inT);
+  $('teamTag').classList.toggle('hidden',!S.team||inT);
+  $('clock').classList.toggle('hidden',!S.team||inT);
+  if(v==='game')renderGame();
+  if(inT)renderTeacher();
+  save();
+}
+
+$('teamForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=$('teamName').value.trim();if(!n)return;
+  S.team={name:n,color:pickColor,start:Date.now()};S.solved={};S.hints={};S.cur=0;S.done=false;S.finished=null;
+  $('teamTag').textContent=n;$('teamTag').style.background=pickColor;
+  show('game');
+});
+
+/* ---------- Game ---------- */
+function renderRail(){
+  const n=Object.keys(S.solved).length;
+  $('rail').innerHTML=ROOMS.map((r,i)=>{
+    const ok=S.solved[i],open=i===0||S.solved[i-1];
+    return `<button data-i="${i}" class="${ok?'done':''} ${S.cur===i?'cur':''}" ${open?'':'disabled'} aria-label="Raum ${i+1}"><span><b>${ok?r.letter:i+1}</b><br>${esc(r.law)}</span></button>`;
+  }).join('')+`<button data-i="7" class="${S.done?'done':''} ${S.cur===7?'cur':''}" ${n===7?'':'disabled'} aria-label="Finale"><span><b>${S.done?'✓':'?'}</b><br>Tür</span></button>`;
+}
+$('rail').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;S.cur=+b.dataset.i;renderGame();save()});
+
+function renderGame(){
+  renderRail();
+  const box=$('roomBox');
+  if(S.cur===7)return renderFinal(box);
+  const r=ROOMS[S.cur],i=S.cur,ok=S.solved[i],h=S.hints[i]||0;
+  let ansHTML='';
+  if(r.type==='text')ansHTML=`<form class="ans" id="ansForm"><input id="ansIn" autocomplete="off" aria-label="Antwort"><button class="go" type="submit">Prüfen</button></form>`;
+  if(r.type==='choice')ansHTML=`<div class="choices">${r.opts.map(o=>`<button data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
+  if(r.type==='match')ansHTML=`<form class="match" id="ansForm">${r.items.map((it,k)=>`<label>${esc(it[0])}<select id="m${k}"><option value="">Gesetz wählen …</option>${LAWS.map(l=>`<option>${l}</option>`).join('')}</select></label>`).join('')}<button class="go" type="submit">Prüfen</button></form>`;
+  box.innerHTML=`<div class="room">
+    <div class="stage">${r.svg()}</div>
+    <div class="panel">
+      <span class="law">${esc(r.title)}</span>
+      <p class="story">${esc(r.story)}</p>
+      <p class="q">${esc(r.q)}</p>
+      ${ok?`<div class="solved"><div class="L">${r.letter}</div><div><p><b>Gelöst!</b> Euer Buchstabe: ${r.letter}. Meldet ihn eurer Lehrkraft.</p><p style="margin-top:6px">${esc(r.explain)}</p></div></div><button class="go" id="next">${i<6?'Weiter zu Raum '+(i+2):'Zur letzten Tür'}</button>`:ansHTML+'<p class="msg" id="msg" aria-live="polite"></p>'}
+      <div class="hints">
+        ${r.hints.slice(0,h).map(t=>`<p>${esc(t)}</p>`).join('')}
+        ${!ok&&h<2?`<button id="hintBtn">Tipp ${h+1} anzeigen (kostet 1 Minute)</button>`:''}
+      </div>
+    </div></div>`;
+  if(ok){$('next').onclick=()=>{S.cur=i+1;renderGame();save()};return}
+  const check=val=>{
+    let good=false;
+    if(r.type==='match')good=r.items.every((it,k)=>$('m'+k).value===it[1]);
+    else good=r.ans.map(norm).includes(norm(val));
+    if(good){S.solved[i]=true;renderGame();save()}
+    else{const m=$('msg');m.textContent='Leider falsch. Schaut noch einmal genau hin.';m.className='msg bad';box.querySelector('.panel').classList.remove('shake');void box.offsetWidth;box.querySelector('.panel').classList.add('shake')}
+  };
+  if(r.type==='choice')box.querySelectorAll('.choices button').forEach(b=>b.onclick=()=>check(b.dataset.o));
+  else $('ansForm').addEventListener('submit',e=>{e.preventDefault();check(r.type==='text'?$('ansIn').value:'')});
+  const hb=$('hintBtn');if(hb)hb.onclick=()=>{S.hints[i]=h+1;renderGame();save()};
+}
+
+function renderFinal(box){
+  const letters=ROOMS.map(r=>r.letter);
+  if(S.done){
+    box.innerHTML=`<div class="room"><div class="stage" style="background:var(--yel)"><svg viewBox="0 0 600 400"><rect width="600" height="400" fill="#ffc400"/><rect x="200" y="60" width="200" height="300" fill="#111"/><rect x="215" y="75" width="170" height="285" fill="#fff"/><circle cx="360" cy="220" r="10" fill="#e63312"/></svg></div>
+      <div class="panel"><span class="law">Geschafft</span><h2>Die Tür ist offen!</h2><p class="q">Lösungswort: GESTALT</p><p>Restzeit: <b>${fmt(teamLeft())}</b> · Tipps genutzt: <b>${Object.values(S.hints).reduce((a,b)=>a+b,0)}</b></p><p class="story">Meldet eurer Lehrkraft das Lösungswort und eure Restzeit.</p><button id="again">Neues Team starten</button></div></div>`;
+    $('again').onclick=()=>{const keep={tTeams:S.tTeams,tTimer:S.tTimer,unlocked:S.unlocked};S=Object.assign(fresh(),keep);show('start')};
+    return;
+  }
+  box.innerHTML=`<div class="room"><div class="stage"><svg viewBox="0 0 600 400"><rect width="600" height="400" fill="#fff"/>${letters.map((l,k)=>`<rect x="${22+k*82}" y="150" width="70" height="100" fill="#111"/><text x="${57+k*82}" y="225" text-anchor="middle" font-size="64" font-weight="900" font-family="Archivo,sans-serif" fill="#ffc400">${l}</text>`).join('')}</svg></div>
+    <div class="panel"><span class="law">Die letzte Tür</span><p class="story">Ihr habt alle sieben Buchstaben gesammelt. Doch sie liegen durcheinander.</p><p class="q">Bildet daraus das Wort, um das sich heute alles dreht.</p>
+    <form class="ans" id="finForm"><input id="finIn" autocomplete="off" aria-label="Lösungswort"><button class="go" type="submit">Tür öffnen</button></form><p class="msg" id="fmsg" aria-live="polite"></p>
+    <div class="hints"><p>Tipp: Das Wort steckt in „Gestaltgesetze“.</p></div></div></div>`;
+  $('finForm').addEventListener('submit',e=>{e.preventDefault();if(norm($('finIn').value)==='gestalt'){S.done=true;S.finished=Date.now();renderGame();save()}else{const m=$('fmsg');m.textContent='Die Tür bleibt zu. Versucht eine andere Reihenfolge.';m.className='msg bad'}});
+}
+
+/* ---------- Teacher ---------- */
+const PLAN=[[0,5,'Einführung & Teams bilden','#111'],[5,35,'Räume 1–7 (ca. 4 Min. je Raum)','#e63312'],[35,40,'Finale: Lösungswort','#1747c9'],[40,45,'Besprechung & Sicherung','#e08a00']];
+$('plan').innerHTML=PLAN.map(([a,b,t,c])=>`<div><b>${a}–${b} Min.</b><span style="background:${c};width:${(b-a)/45*100*2.2}%;min-width:40%">${t}</span></div>`).join('');
+$('sol').innerHTML=ROOMS.map((r,i)=>`<div><b class="L">${r.letter}</b><span><b>Raum ${i+1} · ${esc(r.law)}:</b> ${r.type==='match'?r.items.map(it=>esc(it[1])).join(', '):esc(r.ans[0])}</span><span class="note">${esc(r.hints[1])}</span></div>`).join('');
+
+$('btnTeacher').onclick=()=>show('teacher');
+$('pinBack').onclick=$('tBack').onclick=()=>show(S.team?'game':'start');
+const unlock=()=>{if(norm($('pin').value)===norm(PIN)){S.unlocked=true;renderTeacher();save()}else $('pinMsg').textContent='PIN stimmt nicht.'};
+$('pinGo').onclick=unlock;$('pin').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+
+const tLeft=()=>S.tTimer.run?S.tTimer.left-(Date.now()-S.tTimer.at)/1000:S.tTimer.left;
+function renderTeacher(){
+  $('lockBox').classList.toggle('hidden',S.unlocked);
+  $('tBody').classList.toggle('hidden',!S.unlocked);
+  if(!S.unlocked)return;
+  $('tStart').textContent=S.tTimer.run?'Pause':'Start';
+  const head=`<tr><th>Team</th>${ROOMS.map(r=>`<th>${r.letter}</th>`).join('')}<th>Tür</th><th>Σ</th><th></th></tr>`;
+  const rows=S.tTeams.map((t,k)=>({t,k,n:t.r.filter(Boolean).length})).sort((a,b)=>b.n-a.n);
+  $('board').innerHTML=head+(rows.length?rows.map(({t,k,n})=>`<tr><td><b>${esc(t.name)}</b></td>${t.r.map((v,j)=>`<td><button class="${v?'on':''}" data-k="${k}" data-j="${j}" aria-label="${esc(t.name)} Raum ${j+1}">${v?'✓':''}</button></td>`).join('')}<td><b>${n}</b></td><td><button data-del="${k}" aria-label="Team entfernen">×</button></td></tr>`).join(''):`<tr><td colspan="11" class="note">Noch keine Teams eingetragen.</td></tr>`);
+}
+$('board').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.del){S.tTeams.splice(+b.dataset.del,1)}else{const t=S.tTeams[+b.dataset.k];t.r[+b.dataset.j]=!t.r[+b.dataset.j]}
+  renderTeacher();save()});
+$('addTeam').addEventListener('submit',e=>{e.preventDefault();const n=$('newTeam').value.trim();if(!n)return;S.tTeams.push({name:n,r:Array(8).fill(false)});$('newTeam').value='';renderTeacher();save()});
+$('tStart').onclick=()=>{const T=S.tTimer;if(T.run){T.left=tLeft();T.run=false}else{T.at=Date.now();T.run=true}renderTeacher();save()};
+$('tReset').onclick=()=>{S.tTimer={run:false,left:TOTAL,at:0};renderTeacher();save()};
+
+setInterval(()=>{
+  if(S.team){const l=teamLeft();$('clock').textContent=fmt(l);$('clock').style.color=l<300?'var(--red)':''}
+  const tl=tLeft();$('tClock').textContent=fmt(tl);$('tClock').style.color=tl<300?'var(--red)':'';
+  if(S.tTimer.run&&tl<=0){S.tTimer.run=false;S.tTimer.left=0;renderTeacher();save()}
+},500);
+
+/* ---------- Boot ---------- */
+function start(d){
+  let saved=d&&d.view?d:null;
+  if(!saved){try{saved=JSON.parse(localStorage.getItem(LS)||'null')}catch(e){}}
+  if(saved)S=Object.assign(fresh(),saved);
+  if(S.team){$('teamTag').textContent=S.team.name;$('teamTag').style.background=S.team.color}
+  const v=location.hash==='#lehrer'?'teacher':(S.view==='teacher'?'teacher':(S.team?'game':'start'));
+  show(v);
+}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+addEventListener('hashchange',()=>{if(location.hash==='#lehrer')show('teacher')});
+}
+</script>
+<a href="/" class="lg-back" style="position:fixed;left:12px;bottom:12px;z-index:9999;background:#fff;color:#1d2440;border:1px solid #d6dbe6;border-radius:999px;padding:8px 14px;font:600 14px/1.2 system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.12)">← Lerngalaxie</a>
+<script src="/warp-in.js?v=5"></script>
+</body>
+</html>

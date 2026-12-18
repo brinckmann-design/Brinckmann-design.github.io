@@ -5,8 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Escape Room Gestaltgesetze</title>
 <meta name="claude:search" content="Digitaler Escape Room zu den Gestaltgesetzen für den Unterricht in Gestaltungstechnik, ausgelegt auf 45 Minuten. Teams lösen sieben Rätsel zu Nähe, Ähnlichkeit, Geschlossenheit, Kontinuität, Figur-Grund, Alltagsbeispielen und Prägnanz und sammeln Buchstaben für ein Lösungswort. Eine Lehreransicht bietet Klassentimer, Punktetafel und Lösungen. Schlichter Bauhaus-Look in Schwarz, Weiß, Rot, Gelb und Blau.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#141414);--card:light-dark(#fff,#1f1f1f);--ink:light-dark(#111,#f1efe9);--mute:light-dark(#5c5a55,#a9a59c);--line:light-dark(#111,#f1efe9);--red:#e63312;--yel:#ffc400;--blue:light-dark(#1747c9,#5b86ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -401,6 +399,55 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 addEventListener('hashchange',()=>{if(location.hash==='#lehrer')show('teacher')});
 }
 </script>
+<style id="einfaches-design">
+/* Einfaches Design – überschreibt die Stile oben */
+:root{--bg:light-dark(#f6f7f9,#16181c);--card:light-dark(#fff,#1f2227);--ink:light-dark(#1f2328,#eceef1);--mute:light-dark(#646a73,#a3a8b0);
+ --line:light-dark(#dfe2e7,#353a42);--acc:light-dark(#2f6fed,#6d9bff);--acc-soft:light-dark(#eaf1fe,#1f2a40);--red:#d64545;--r:12px;
+ --shadow:0 1px 2px rgba(16,24,40,.05),0 4px 16px rgba(16,24,40,.06)}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg)}
+h1,h2,h3{font-weight:700;letter-spacing:-.01em;line-height:1.15}
+button,input,select{border-width:1px;border-radius:var(--r)}
+button{font-weight:600;transition:background .15s,border-color .15s}
+button:hover:not(:disabled){border-color:var(--acc)}
+button.go{background:var(--acc);border-color:var(--acc);color:#fff}
+button.go:hover:not(:disabled){filter:brightness(1.07)}
+button.red{border-radius:var(--r)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc)}
+header{border-bottom:1px solid var(--line)}
+.logo{font-weight:700}.logo i{width:12px;height:12px}
+#clock{font-weight:700}
+#teamTag{border-radius:999px;font-weight:600}
+#start{background:var(--bg)}
+.hero svg{border-radius:20px;box-shadow:var(--shadow)}
+.meta{font-weight:600;color:var(--mute)}.meta b{font-weight:700;color:var(--ink)}
+.swatches button{border-radius:50%;border:0}
+.swatches button[aria-pressed=true]{outline:3px solid var(--acc);outline-offset:3px}
+.rail{gap:8px}
+.rail button{border-radius:var(--r);font-weight:600}
+.rail button b{font-weight:700}
+.rail button.done{background:var(--acc-soft);color:var(--acc);border-color:var(--acc-soft)}
+.rail button.cur{outline:2px solid var(--acc);outline-offset:-2px}
+.room{border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.stage{border-right:1px solid var(--line);background:light-dark(#fbfbfc,#fff)}
+@media(max-width:860px){.stage{border-right:0;border-bottom:1px solid var(--line)}}
+.panel{padding:28px}
+.law{background:var(--acc-soft);color:var(--acc);font-weight:600;border-radius:999px;padding:4px 12px;font-size:14px}
+.q{font-weight:650}
+.choices button{font-weight:500}
+.msg{font-weight:600}
+.hints{border-top:1px solid var(--line)}
+.hints p{border-radius:10px}
+.solved{background:var(--acc-soft);color:var(--ink);border-radius:var(--r)}
+.solved .L{font-weight:700;border-radius:var(--r);font-size:52px;width:72px;height:72px}
+.box{border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.big{font-weight:700}
+.plan span{border-radius:6px}
+th,td{border-bottom:1px solid var(--line)}
+td button{border-radius:8px}
+td button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.sol div{border-bottom-color:var(--line)}
+.sol b.L{border-radius:6px}
+</style>
 <a href="/" class="lg-back" style="position:fixed;left:12px;bottom:12px;z-index:9999;background:#fff;color:#1d2440;border:1px solid #d6dbe6;border-radius:999px;padding:8px 14px;font:600 14px/1.2 system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.12)">← Lerngalaxie</a>
 <script src="/warp-in.js?v=5"></script>
 </body>

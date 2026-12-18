@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!--
+  ÜBUNGSSEITEN-VORLAGE – Hinweis für Claude:
+  Eine einzige Datei, läuft ohne Server, ohne Konto, ohne Internet-Dienste (Fortschritt im Browser gespeichert).
+  ALLE Inhalte stehen im Block CONFIG weiter unten. Für eine neue Übungsseite normalerweise nur CONFIG austauschen
+  (Titel, Fach, Klasse, Themen, Aufgaben, Spickzettel, Texte) und die Farben in :root anpassen.
+  Die Beispielinhalte („Einheiten & Umrechnen“) sind nur ein Platzhalter – komplett ersetzen.
+  Details: ANLEITUNG-FUER-CLAUDE.txt
+-->
+<title>Gestaltgesetze · Übungsseite</title>
+<style>
+:root{
+  --bg:#f6f4ef;--card:#fff;--soft:#fbfaf7;--ink:#16161d;--mut:#64636c;--line:#e7e3da;--line2:#d8d3c7;
+  --acc:#d9381e;--acc2:#b02a14;--accSoft:#fdecea;--ok:#14855a;--okSoft:#e3f5ec;--bad:#c2410c;--badSoft:#fff0e6;
+  --gold:#b7791f;--goldSoft:#fff6df;--r:16px;
+  --serif:Futura,"Century Gothic","Avenir Next","Trebuchet MS",system-ui,sans-serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans)}
+button{font:inherit;cursor:pointer;color:inherit}
+h1,h2,h3{font-family:var(--serif);letter-spacing:-.01em;margin:0}
+.wrap{width:min(1080px,calc(100% - 32px));margin:0 auto}
+.srOnly{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* App-Leiste: Level, XP, Serie, Abzeichen */
+.appbar{position:sticky;top:0;z-index:20;background:#f6f4efe8;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.appbarIn{display:flex;align-items:center;gap:12px;min-height:64px}
+.brand{font:700 18px var(--serif);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{display:block;font:600 12px var(--sans);color:var(--mut)}
+.hud{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.hudItem{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;white-space:nowrap}
+.hudItem b{font-weight:800}
+.lvlBar{width:60px;height:6px;border-radius:9px;background:var(--line);overflow:hidden}.lvlBar i{display:block;height:100%;background:var(--acc);width:0;transition:width .5s}
+
+/* Startbereich */
+.hero{padding:44px 0 10px}
+.eyebrow{font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.hero h1{font-size:clamp(34px,5vw,54px);line-height:1.05;margin:8px 0 10px}
+.hero p{font-size:18px;color:var(--mut);max-width:640px;margin:0}
+.section{margin-top:34px}
+.section h2{font-size:26px;margin-bottom:4px}
+.section>p{margin:0 0 16px;color:var(--mut)}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.level{text-align:left;background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:16px 18px;transition:.15s}
+.level:hover{transform:translateY(-1px);border-color:var(--line2)}
+.level.active{border-color:var(--acc);background:var(--accSoft)}
+.level b{display:block;font-size:18px}.level span{color:var(--mut);font-size:14px}
+.missions{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.mission{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;transition:.15s}
+.mission:hover{transform:translateY(-1px);border-color:var(--line2);box-shadow:0 6px 18px #0000000d}
+.mIcon{font-size:28px;width:44px;height:44px;display:grid;place-items:center;background:var(--soft);border-radius:12px}
+.mission b{display:block;font-size:16px}.mission small{color:var(--mut)}
+.ring{--p:0;width:40px;height:40px;border-radius:50%;background:conic-gradient(var(--ok) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center}
+.ring:after{content:attr(data-t);width:32px;height:32px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:11px;font-weight:800}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 18px;border-radius:12px;border:1px solid var(--line2);background:var(--card);font-weight:700}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:#fff}.btn.primary:hover{background:var(--acc2)}
+.btn.ghost{background:transparent}
+
+/* Spiel */
+.game{scroll-margin-top:80px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;margin:28px 0;box-shadow:0 10px 30px #00000010}
+.gameHead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:14px}
+.gameHead h2{font-size:28px}.gameHead .meta{color:var(--mut);font-size:14px}
+.dots{display:flex;gap:6px;margin:4px 0 18px}.dots i{flex:1;height:7px;border-radius:9px;background:var(--line)}
+.dots i.ok{background:var(--ok)}.dots i.bad{background:#f0a37a}.dots i.now{background:var(--acc)}
+.promptCard{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:28px 22px;text-align:center}
+.typeTag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);background:var(--accSoft);border-radius:99px;padding:3px 10px;margin-bottom:12px}
+.prompt{font-size:22px;line-height:1.5}
+.blank{width:150px;font:inherit;font-size:20px;text-align:center;border:none;border-bottom:3px solid var(--acc);background:transparent;padding:2px 6px;outline:none}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:18px}
+.choice{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:600;text-align:left}
+.choice:hover{border-color:var(--line2)}.choice.sel{border-color:var(--acc);background:var(--accSoft)}
+.choice.right{border-color:var(--ok);background:var(--okSoft)}.choice.wrong{border-color:var(--bad);background:var(--badSoft)}
+.sortList{display:flex;flex-direction:column;gap:8px;max-width:460px;margin:16px auto 0}
+.sortItem{display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 10px;text-align:left}
+.sortItem span{flex:1;font-weight:600}.sortItem button{border:1px solid var(--line);background:var(--soft);border-radius:8px;width:34px;height:30px}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.feedback{min-height:54px;margin-top:16px;border-radius:14px;padding:12px 16px;font-weight:600;display:none}
+.feedback.ok{display:block;background:var(--okSoft);color:var(--ok)}
+.feedback.bad{display:block;background:var(--badSoft);color:var(--bad)}
+.feedback.info{display:block;background:var(--goldSoft);color:var(--gold)}
+.feedback small{display:block;font-weight:500;color:var(--ink);margin-top:4px}
+.result{text-align:center;padding:10px 0}
+.stars{font-size:46px;letter-spacing:6px;margin:6px 0}
+.result h2{font-size:32px}.result p{color:var(--mut)}
+
+/* Abzeichen + Toast + Konfetti */
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.badge{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.badge .e{font-size:30px}.badge b{display:block;font-size:14px}.badge small{color:var(--mut);font-size:12px}
+.badge.locked{opacity:.35;filter:grayscale(1)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;border-radius:14px;padding:12px 18px;font-weight:700;box-shadow:0 10px 30px #0004;transition:transform .35s;z-index:50}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.confetti{position:fixed;top:-12px;width:9px;height:14px;z-index:60;pointer-events:none;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.6}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(1)}}.pop{animation:pop .4s}
+
+/* Spickzettel */
+.cheat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px}
+.cheat h3{font-size:18px;margin:14px 0 6px}.cheat h3:first-child{margin-top:0}
+.cheat table{width:100%;border-collapse:collapse;font-size:15px}.cheat td,.cheat th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+.cheat th{background:var(--soft)}
+.fig{max-width:340px;margin:0 auto 16px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px}.fig svg{display:block;width:100%;height:auto}
+.cheat td.cf{width:96px}.cheat td.cf svg{display:block;width:90px;height:auto}.cheat td:nth-child(2){font-weight:700}
+footer{color:var(--mut);font-size:13px;text-align:center;padding:40px 0 30px}
+@media(max-width:720px){.levels{grid-template-columns:1fr}.hud .lbl{display:none}.game{padding:18px}.prompt{font-size:19px}.brand small{display:none}}
+@media print{.appbar,.hero,.section:not(.printMe),.game,footer,.tools,.noPrint{display:none!important}body{background:#fff}.cheat{border:none;padding:0}}
+</style>
+</head>
+<body>
+
+<header class="appbar"><div class="wrap appbarIn">
+  <div class="brand" id="brand">Übungsseite<small></small></div>
+  <div class="hud">
+    <div class="hudItem" title="Dein Level">🎖️ <span class="lbl">Level</span> <b id="lvl">1</b><div class="lvlBar"><i id="lvlBar"></i></div></div>
+    <div class="hudItem" title="Erfahrungspunkte">⭐ <b id="xp">0</b><span class="lbl">XP</span></div>
+    <div class="hudItem" title="Richtige Antworten in Folge">🔥 <b id="streak">0</b></div>
+    <div class="hudItem" title="Abzeichen">🏅 <b id="badgeCount">0</b></div>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <section class="hero" id="hero">
+    <div class="eyebrow" id="eyebrow"></div>
+    <h1 id="title"></h1>
+    <p id="intro"></p>
+  </section>
+
+  <section class="section">
+    <h2>1 · Wähle deinen Schwierigkeitsgrad</h2>
+    <p>Du kannst jederzeit wechseln. Höhere Stufen bringen mehr XP.</p>
+    <div class="levels" id="levels"></div>
+  </section>
+
+  <section class="section" id="missionSection">
+    <h2>2 · Wähle eine Mission</h2>
+    <p>Jede Mission hat <span id="roundLen">5</span> Aufgaben. Der Ring zeigt, wie viel du auf dieser Stufe schon geschafft hast.</p>
+    <div class="missions" id="missions"></div>
+    <div class="tools">
+      <button class="btn" id="cheatBtn">📄 Spickzettel ansehen</button>
+      <button class="btn ghost" id="resetBtn">↺ Fortschritt zurücksetzen</button>
+    </div>
+  </section>
+
+  <section class="game" id="game" hidden aria-live="polite"></section>
+
+  <section class="section">
+    <h2>Deine Abzeichen</h2>
+    <p>Sammle sie alle!</p>
+    <div class="badges" id="badges"></div>
+  </section>
+
+  <section class="section printMe" id="cheatSection" hidden>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px">
+      <h2 id="cheatTitle">Spickzettel</h2>
+      <button class="btn noPrint" onclick="window.print()">🖨️ Drucken</button>
+    </div>
+    <div class="cheat" id="cheat"></div>
+  </section>
+</main>
+<footer id="footer"></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+/* Beispielgrafiken zu den Gestaltgesetzen (SVG) – werden in Aufgaben (fig:"…") und im Spickzettel ({fig:"…"}) genutzt */
+const FIG=(()=>{
+  const INK="#16161d",RED="#d9381e",BLUE="#2457c5",YEL="#f2b705";
+  const svg=s=>`<svg viewBox="0 0 240 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${s}</svg>`;
+  const dot=(x,y,f=INK,r=7,o=1)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" opacity="${o}"/>`;
+  const row8=i=>25+27*i;
+  const grid=(xs,ys,fn)=>ys.map((y,j)=>xs.map((x,i)=>fn(x,y,i,j)).join("")).join("");
+  const line=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`;
+  const L=[[100,4],[101,20],[104,32],[113,42],[105,49],[110,57],[104,62],[108,69],[103,80],[97,92],[93,104],[92,116]];
+  const vase="M"+L.map(p=>p.join(" ")).join(" L")+" L"+[...L].reverse().map(p=>(240-p[0])+" "+p[1]).join(" L")+" Z";
+  const br=(x,open)=>`<path d="${open?`M${x+10} 25 H${x} V95 H${x+10}`:`M${x} 25 H${x+10} V95 H${x}`}" fill="none" stroke="${INK}" stroke-width="5"/>`;
+  return {
+    naehe: svg(grid([40,60,110,130,180,200],[24,48,72,96],(x,y)=>dot(x,y))),
+    aehnlichkeit: svg(grid([30,66,102,138,174,210],[24,48,72,96],(x,y,i,j)=>j%2?`<rect x="${x-7}" y="${y-7}" width="14" height="14" fill="${BLUE}"/>`:dot(x,y,RED,8))),
+    geschlossenheit: svg(`<circle cx="70" cy="60" r="38" fill="none" stroke="${INK}" stroke-width="6" stroke-dasharray="20 10"/><path d="M140 45 V22 H163 M192 22 H215 V45 M215 75 V98 H192 M163 98 H140 V75" fill="none" stroke="${INK}" stroke-width="6"/>`),
+    kontinuitaet: svg(`<path d="M15 95 C 90 95, 150 25, 225 25 M15 25 C 90 25, 150 95, 225 95" fill="none" stroke="${INK}" stroke-width="5"/>`),
+    figurgrund: svg(`<rect x="60" y="4" width="120" height="112" fill="${INK}"/><path d="${vase}" fill="#fff"/>`),
+    praegnanz: svg(`<rect x="50" y="22" width="76" height="76" fill="none" stroke="${INK}" stroke-width="5"/><circle cx="140" cy="60" r="40" fill="none" stroke="${INK}" stroke-width="5"/>`),
+    schicksal: svg([0,1,2,3,4,5,6,7].map(i=>[1,4,6].includes(i)?dot(row8(i),88,INK,7,.15)+dot(row8(i),74,INK,7,.35)+dot(row8(i),58):dot(row8(i),74)).join("")),
+    symmetrie: svg([[35,1],[75,0],[95,1],[135,0],[155,1],[195,0]].map(([x,o])=>br(x,o)).join("")),
+    region: svg(`<rect x="38" y="40" width="82" height="40" rx="12" fill="${YEL}" opacity=".35"/><rect x="146" y="40" width="55" height="40" rx="12" fill="${YEL}" opacity=".35"/>`+[0,1,2,3,4,5,6,7].map(i=>dot(row8(i),60)).join("")),
+    verbunden: svg(line(row8(1),60,row8(2),60)+line(row8(5),60,row8(6),60)+[0,1,2,3,4,5,6,7].map(i=>dot(row8(i),60)).join("")),
+    erfahrung: svg(`<text x="120" y="78" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="46" fill="${INK}">GESTALT</text><rect x="20" y="66" width="200" height="30" fill="#c9c4b8"/>`),
+    konfliktFarbe: svg(grid([40,60,110,130,180,200],[24,48,72,96],(x,y,i,j)=>dot(x,y,j%2?BLUE:RED))),
+    konfliktLinie: svg(line(52,60,100,60)+line(122,60,170,60)+[30,52,100,122,170,192].map(x=>dot(x,60)).join("")),
+    konfliktRegion: svg([0,2,4,6].map(i=>`<rect x="${row8(i)-13}" y="42" width="53" height="36" rx="10" fill="${YEL}" opacity=".35"/>`).join("")+[0,1,2,3,4,5,6,7].map(i=>dot(row8(i),60,i%2?BLUE:RED)).join(""))
+  };
+})();
+
+/* =====================================================================
+   CONFIG – HIER alle Inhalte anpassen (Claude: nur diesen Block ersetzen)
+   Aufgabentypen:
+     {type:"gap",    q:"Text mit ___ Lücke", a:["Lösung","Alternative"], hint:"Tipp", explain:"Erklärung"}
+     {type:"choice", q:"Frage", options:["A","B","C"], a:0, hint:"…", explain:"…"}      (a = Index der richtigen Option)
+     {type:"truefalse", q:"Aussage", a:true, hint:"…", explain:"…"}
+     {type:"sort",   q:"Bringe in die richtige Reihenfolge", items:["1.","2.","3."], hint:"…", explain:"…"} (items in RICHTIGER Reihenfolge)
+   Zusätzlich möglich: fig:"naehe" (Beispielgrafik aus FIG über der Aufgabe)
+   Jede Mission hat Aufgaben für die Stufen basis / standard / profi (je mind. so viele wie roundLength).
+   ===================================================================== */
+const Q="Welches Gestaltgesetz wirkt hier am stärksten?";
+const CONFIG = {
+  storageKey: "gg26-gestaltgesetze",
+  subject: "Gestaltungstechnik · GG26",
+  title: "Gestaltgesetze",
+  intro: "Wie ordnet unser Auge, was es sieht? Lerne die Gestaltgesetze kennen, erkenne sie in Bildern und setze sie in Layouts gezielt ein. Dein Fortschritt wird auf diesem Gerät gespeichert.",
+  teacher: "",
+  roundLength: 5,
+  levels: {
+    basis:    {name:"Basis",    text:"Die Gesetze sicher kennen",        xp:10, icon:"🌱"},
+    standard: {name:"Standard", text:"Erkennen und begründen",           xp:15, icon:"⚡"},
+    profi:    {name:"Profi",    text:"Konflikte, Hintergründe, Praxis", xp:20, icon:"🏆"}
+  },
+  missions: [
+    { id:"kennen", icon:"🧠", title:"Gesetze kennen", sub:"Begriffe und Definitionen",
+      basis:[
+        {type:"choice", q:"Elemente, die nah beieinander liegen, wirken zusammengehörig. Welches Gesetz ist das?", options:["Gesetz der Nähe","Gesetz der Ähnlichkeit","Gesetz der Symmetrie"], a:0, hint:"Es geht um den Abstand.", explain:"Gesetz der Nähe: Kleiner Abstand = Zusammengehörigkeit."},
+        {type:"choice", q:"Elemente mit gleicher Farbe, Form oder Größe werden als Gruppe gesehen. Welches Gesetz ist das?", options:["Gesetz der Geschlossenheit","Gesetz der Ähnlichkeit","Figur-Grund-Prinzip"], a:1, hint:"Was gleich aussieht …", explain:"Gesetz der Ähnlichkeit (auch Gleichheit): Ähnliches wird gruppiert."},
+        {type:"truefalse", q:"Nach dem Gesetz der Geschlossenheit ergänzen wir unvollständige Formen im Kopf zu einer ganzen Form.", a:true, hint:"Denk an einen Kreis mit Lücken im Umriss.", explain:"Richtig: Lücken werden „geschlossen“ – wir sehen trotzdem den Kreis."},
+        {type:"gap", q:"Die Gestaltgesetze stammen aus der ___ (Teilgebiet der Psychologie, Anfang 20. Jahrhundert).", a:["Gestaltpsychologie"], hint:"Gestalt + …", explain:"Die Gestaltpsychologie untersucht, wie wir Teile zu einem Ganzen zusammensetzen."},
+        {type:"truefalse", q:"Beim Figur-Grund-Prinzip trennen wir einen Vordergrund (Figur) von einem Hintergrund (Grund).", a:true, hint:"Figur = das, was hervortritt.", explain:"Richtig: Wir sehen immer etwas als Figur vor einem Grund."},
+        {type:"choice", q:"Wir sehen bevorzugt einfache, klare Formen statt komplizierter. Das beschreibt das Gesetz der …", options:["Prägnanz (guten Gestalt)","Nähe","Erfahrung"], a:0, hint:"Prägnant = knapp und klar.", explain:"Gesetz der Prägnanz: Die Wahrnehmung strebt nach der einfachsten Form."},
+        {type:"gap", q:"Linien sehen wir eher als durchgehend als abgeknickt. Das ist das Gesetz der guten ___.", a:["Fortsetzung","Kurve"], hint:"Die Linie „geht weiter“.", explain:"Gesetz der guten Fortsetzung (auch: der guten Kurve, Kontinuität)."}
+      ],
+      standard:[
+        {type:"choice", q:"Welches Gestaltgesetz gilt als Grundgesetz, aus dem sich die anderen ableiten lassen?", options:["Gesetz der Prägnanz","Gesetz der Nähe","Gesetz der Symmetrie"], a:0, hint:"Es geht um die „gute Gestalt“.", explain:"Die Prägnanz ist das Grundgesetz: Wir ordnen so, dass möglichst einfache, klare Gestalten entstehen."},
+        {type:"choice", q:"Punkte, die sich gemeinsam in dieselbe Richtung bewegen, wirken zusammengehörig. Das ist das Gesetz des …", options:["gemeinsamen Schicksals","guten Fortsetzung","Geschlossenheit"], a:0, hint:"Sie „teilen“ dieselbe Bewegung.", explain:"Gesetz des gemeinsamen Schicksals: Was sich gleich bewegt oder verändert, gehört zusammen."},
+        {type:"truefalse", q:"Gesetz der gemeinsamen Region: Elemente in einem gemeinsam umrandeten oder hinterlegten Bereich wirken zusammengehörig.", a:true, hint:"Denk an einen Kasten mit Hintergrundfarbe.", explain:"Richtig: Rahmen und Flächen bilden Gruppen."},
+        {type:"truefalse", q:"Gesetz der Verbundenheit: Elemente, die sich ähnlich sehen, gehören zusammen.", a:false, hint:"Verbunden = durch etwas verbunden.", explain:"Falsch: Das wäre Ähnlichkeit. Verbundenheit heißt: durch Linien oder Flächen verbundene Elemente gehören zusammen."},
+        {type:"gap", q:"Kippbilder wie die Vase mit zwei Gesichtern zeigen das Prinzip von Figur und ___.", a:["Grund","Hintergrund"], hint:"Vordergrund und …", explain:"Figur-Grund: Je nachdem, was wir als Figur sehen, kippt das Bild."},
+        {type:"choice", q:"Was bedeutet „Gestalt“ in der Gestaltpsychologie?", options:["ein als Ganzes wahrgenommenes Gebilde","ein einzelnes Bildelement","eine bestimmte Schriftart"], a:0, hint:"Mehrere Teile – ein Eindruck.", explain:"Eine Gestalt ist ein Ganzes, das wir aus Einzelteilen wahrnehmen."},
+        {type:"choice", q:"Was ist KEIN Gestaltgesetz?", options:["Gesetz der Nähe","Gesetz der Symmetrie","Goldener Schnitt"], a:2, hint:"Eins davon ist eine Proportionsregel.", explain:"Der Goldene Schnitt ist ein Teilungsverhältnis (ca. 1 : 1,618), kein Gestaltgesetz."}
+      ],
+      profi:[
+        {type:"choice", q:"Welcher Satz fasst den Grundgedanken der Gestaltpsychologie zusammen?", options:["Das Ganze ist etwas anderes als die Summe seiner Teile.","Form folgt Funktion.","Weniger ist mehr."], a:0, hint:"Es geht um Teile und Ganzes.", explain:"Kurt Koffka. „Form folgt Funktion“ stammt aus der Architektur (Louis Sullivan), „Weniger ist mehr“ wird Mies van der Rohe zugeschrieben."},
+        {type:"choice", q:"Wer gilt als Begründer der Gestaltpsychologie (Berliner Schule)?", options:["Max Wertheimer","Johannes Itten","Paul Rand"], a:0, hint:"Psychologe, nicht Designer.", explain:"Max Wertheimer – zusammen mit Wolfgang Köhler und Kurt Koffka. Itten lehrte Farbe am Bauhaus, Rand war Grafikdesigner."},
+        {type:"truefalse", q:"Die Gesetze der gemeinsamen Region und der Verbundenheit wurden erst in den 1990er-Jahren von Stephen Palmer ergänzt.", a:true, hint:"Nicht alle Gesetze sind gleich alt.", explain:"Richtig: Palmer beschrieb sie Anfang der 1990er-Jahre – lange nach Wertheimer (1923)."},
+        {type:"truefalse", q:"Wenn Nähe und Ähnlichkeit gegeneinander arbeiten, gewinnt immer die Nähe.", a:false, hint:"„Immer“ ist verdächtig.", explain:"Falsch: Es kommt darauf an, wie stark Abstand bzw. Ähnlichkeit ausgeprägt sind. Genau das kann man als Gestalter steuern."},
+        {type:"choice", q:"Ein Kreis, dessen Umriss Lücken hat, wird trotzdem als Kreis gesehen. Welche Gesetze wirken hier vor allem?", options:["Geschlossenheit und Prägnanz","Nähe und gemeinsames Schicksal","Figur-Grund und Symmetrie"], a:0, hint:"Ergänzen + einfache Form.", explain:"Wir schließen die Lücken (Geschlossenheit) und bevorzugen die einfache Kreisform (Prägnanz)."},
+        {type:"gap", q:"Wir lesen ein halb verdecktes Wort, weil wir es kennen. Das ist das Gesetz der ___.", a:["Erfahrung","Vertrautheit"], hint:"Wir haben es schon oft gesehen.", explain:"Gesetz der Erfahrung: Vertrautes erkennen wir auch unvollständig."},
+        {type:"sort", q:"Bringe in die zeitliche Reihenfolge – vom frühesten zum spätesten.", items:["Ehrenfels: „Über Gestaltqualitäten“ (1890)","Wertheimer: Gestaltgesetze (1923)","Palmer: gemeinsame Region (1992)"], hint:"Achte auf die Jahreszahlen.", explain:"1890 → 1923 → 1992."}
+      ]},
+    { id:"erkennen", icon:"👁️", title:"Gestalt erkennen", sub:"Gesetze in Bildern finden",
+      basis:[
+        {type:"choice", fig:"naehe", q:"Du siehst drei Spalten aus Punkten. "+Q, options:["Nähe","Ähnlichkeit","Symmetrie"], a:0, hint:"Vergleiche die Abstände.", explain:"Die Punkte stehen paarweise enger – Nähe bildet die Spalten."},
+        {type:"choice", fig:"aehnlichkeit", q:"Du siehst eher Zeilen als Spalten. "+Q, options:["Ähnlichkeit","Nähe","gute Fortsetzung"], a:0, hint:"Die Abstände sind überall gleich.", explain:"Gleiche Form und Farbe pro Zeile – Ähnlichkeit bildet die Zeilen."},
+        {type:"choice", fig:"geschlossenheit", q:"Du siehst einen Kreis und ein Quadrat, obwohl die Umrisse Lücken haben. "+Q, options:["Geschlossenheit","gemeinsames Schicksal","Nähe"], a:0, hint:"Was macht dein Kopf mit den Lücken?", explain:"Geschlossenheit: Wir ergänzen die fehlenden Stücke."},
+        {type:"choice", fig:"region", q:"Alle Punkte haben den gleichen Abstand – trotzdem wirken einige wie eine Gruppe. "+Q, options:["gemeinsame Region","Ähnlichkeit","Erfahrung"], a:0, hint:"Schau auf die gelben Flächen.", explain:"Die hinterlegten Flächen bilden Gruppen – gemeinsame Region."},
+        {type:"choice", fig:"verbunden", q:"Alle Punkte haben den gleichen Abstand. "+Q, options:["Verbundenheit","Nähe","Figur-Grund"], a:0, hint:"Schau auf die Linien.", explain:"Die Linien verbinden Paare – Verbundenheit."},
+        {type:"truefalse", fig:"naehe", q:"In diesem Bild wirkt vor allem das Gesetz der Ähnlichkeit.", a:false, hint:"Alle Punkte sehen gleich aus.", explain:"Falsch: Alle Punkte sind gleich – die Gruppen entstehen durch die Abstände (Nähe)."}
+      ],
+      standard:[
+        {type:"choice", fig:"kontinuitaet", q:"Die meisten sehen zwei sich kreuzende Wellenlinien – nicht zwei Spitzen, die sich berühren. "+Q, options:["gute Fortsetzung","Geschlossenheit","Nähe"], a:0, hint:"Linien „laufen weiter“.", explain:"Gute Fortsetzung: Wir folgen dem glattesten Linienverlauf."},
+        {type:"choice", fig:"figurgrund", q:"Siehst du eine Vase oder zwei Gesichter? Welches Prinzip zeigt dieses Kippbild?", options:["Figur-Grund","Ähnlichkeit","gemeinsame Region"], a:0, hint:"Was ist vorne, was ist hinten?", explain:"Figur-Grund: Weiß als Figur = Vase, Schwarz als Figur = zwei Gesichter im Profil."},
+        {type:"choice", fig:"schicksal", q:"Drei Punkte ziehen eine Spur nach oben. "+Q, options:["gemeinsames Schicksal","Symmetrie","Geschlossenheit"], a:0, hint:"Sie bewegen sich gleich.", explain:"Gleiche Bewegungsrichtung verbindet sie – gemeinsames Schicksal."},
+        {type:"choice", fig:"praegnanz", q:"Wir sehen ein Quadrat und einen Kreis, die sich überlappen – keine komplizierte Einzelform. "+Q, options:["Prägnanz","Verbundenheit","Erfahrung"], a:0, hint:"Die einfachste Deutung gewinnt.", explain:"Prägnanz: Zwei einfache Formen sind „einfacher“ als eine verschachtelte."},
+        {type:"choice", fig:"erfahrung", q:"Das Wort ist halb verdeckt – du kannst es trotzdem lesen. "+Q, options:["Erfahrung","Figur-Grund","Nähe"], a:0, hint:"Du kennst das Wort.", explain:"Erfahrung: Bekannte Formen erkennen wir auch unvollständig."},
+        {type:"choice", fig:"symmetrie", q:"Die Klammern wirken als Paare [ ], obwohl ] und [ näher beieinander stehen. "+Q, options:["Symmetrie","Nähe","gemeinsames Schicksal"], a:0, hint:"Gespiegelte Formen …", explain:"Symmetrische Paare bilden eine Einheit – stärker als die kleine Lücke."}
+      ],
+      profi:[
+        {type:"choice", fig:"konfliktFarbe", q:"Hier arbeiten zwei Gesetze gegeneinander. Welche?", options:["Nähe und Ähnlichkeit","Symmetrie und Erfahrung","Figur-Grund und Prägnanz"], a:0, hint:"Spalten durch Abstand, Zeilen durch …", explain:"Abstände bilden Spalten (Nähe), Farben bilden Zeilen (Ähnlichkeit)."},
+        {type:"choice", fig:"konfliktLinie", q:"Nach Abständen müssten Paare entstehen. Welches Gesetz setzt sich hier gegen die Nähe durch?", options:["Verbundenheit","Symmetrie","Erfahrung"], a:0, hint:"Was liegt zwischen den Punkten?", explain:"Die Linien verbinden Punkte über die Lücken hinweg – Verbundenheit ist ein sehr starkes Gesetz."},
+        {type:"choice", fig:"konfliktRegion", q:"Die Farben wechseln sich ab – trotzdem sieht man rot-blaue Paare. Welches Gesetz bildet die Paare?", options:["gemeinsame Region","Ähnlichkeit","gemeinsames Schicksal"], a:0, hint:"Schau auf den Hintergrund.", explain:"Die Flächen fassen je zwei Punkte zusammen – gemeinsame Region schlägt hier die Ähnlichkeit."},
+        {type:"truefalse", fig:"kontinuitaet", q:"Dieses Bild zeigt vor allem das Gesetz der Geschlossenheit.", a:false, hint:"Sind hier Lücken zu ergänzen?", explain:"Falsch: Hier geht es um den Linienverlauf – gute Fortsetzung."},
+        {type:"truefalse", fig:"figurgrund", q:"Bei diesem Kippbild kann man Vase und Gesichter gleichzeitig als Figur sehen.", a:false, hint:"Probier es aus.", explain:"Falsch: Man kann hin- und herwechseln, aber immer nur eine Deutung ist gerade Figur."},
+        {type:"gap", fig:"geschlossenheit", q:"Die Lücken in den Umrissen ergänzt unser Gehirn. Das ist das Gesetz der ___.", a:["Geschlossenheit"], hint:"Die Form wird „geschlossen“.", explain:"Gesetz der Geschlossenheit."}
+      ]},
+    { id:"anwenden", icon:"🎨", title:"Im Layout anwenden", sub:"Flyer, Plakat, Website, Logo",
+      basis:[
+        {type:"choice", q:"Auf einem Flyer steht die Bildunterschrift weit weg vom Foto. Was hilft am meisten?", options:["Bildunterschrift näher ans Foto rücken","Bildunterschrift fett setzen","Foto vergrößern"], a:0, hint:"Welches Gesetz verbindet Foto und Text?", explain:"Nähe: Was zusammengehört, steht nah beieinander."},
+        {type:"choice", q:"Auf einer Website sollen alle Links sofort als Links erkennbar sein. Wie gehst du vor?", options:["Alle Links gleich gestalten (Ähnlichkeit)","Links an verschiedene Stellen setzen","Jeden Link anders einfärben"], a:0, hint:"Gleiche Funktion – gleiches Aussehen.", explain:"Ähnlichkeit: Einheitlich gestaltete Links werden als Gruppe mit gleicher Funktion erkannt."},
+        {type:"truefalse", q:"Mehr Weißraum zwischen zwei Textblöcken trennt sie optisch stärker voneinander.", a:true, hint:"Gesetz der Nähe – umgekehrt gedacht.", explain:"Richtig: Großer Abstand = weniger Zusammengehörigkeit."},
+        {type:"choice", q:"Ein Info-Kasten mit Hintergrundfarbe fasst die Kontaktdaten zusammen. Welches Gesetz nutzt er?", options:["gemeinsame Region","gute Fortsetzung","Erfahrung"], a:0, hint:"Ein gemeinsamer Bereich.", explain:"Gemeinsame Region: Die Fläche bündelt die Angaben."},
+        {type:"truefalse", q:"Ein Logo braucht immer vollständig geschlossene Umrisse, damit man es erkennt.", a:false, hint:"Denk an die Geschlossenheit.", explain:"Falsch: Wir ergänzen Lücken im Kopf – viele Logos spielen genau damit."},
+        {type:"gap", q:"Text ist nur gut lesbar, wenn er sich deutlich vom Hintergrund abhebt – Prinzip Figur-___.", a:["Grund"], hint:"Vordergrund und Hintergrund.", explain:"Figur-Grund: Genug Kontrast lässt die Schrift als Figur hervortreten."}
+      ],
+      standard:[
+        {type:"choice", q:"In einem Formular stehen die Beschriftungen genau mittig zwischen zwei Eingabefeldern. Was ist das Problem?", options:["Man weiß nicht, zu welchem Feld sie gehören","Die Felder sind zu klein","Es fehlt Farbe"], a:0, hint:"Gleicher Abstand nach oben und unten …", explain:"Nähe: Die Beschriftung muss deutlich näher an ihrem Feld stehen."},
+        {type:"choice", q:"Ein Ablauf in vier Schritten soll klar als Abfolge erscheinen. Was hilft am meisten?", options:["Schritte mit Linien oder Pfeilen verbinden","Jeden Schritt anders einfärben","Schritte zufällig verteilen"], a:0, hint:"Verbinden …", explain:"Verbundenheit (und gute Fortsetzung): Linien führen von Schritt zu Schritt."},
+        {type:"truefalse", q:"Sieht ein Button genauso aus wie die Überschriften, halten Nutzer ihn eher für eine Überschrift.", a:true, hint:"Gleiches Aussehen – gleiche Funktion?", explain:"Richtig: Ähnlichkeit lässt gleiche Bedeutung vermuten."},
+        {type:"choice", q:"Mehrere Menüpunkte klappen gemeinsam aus, wenn man mit der Maus darüberfährt. Welches Gesetz wirkt?", options:["gemeinsames Schicksal","Symmetrie","Erfahrung"], a:0, hint:"Sie bewegen sich zusammen.", explain:"Gemeinsames Schicksal: Was sich gemeinsam bewegt, gehört zusammen."},
+        {type:"choice", q:"Ein Piktogramm für ein Leitsystem im Bahnhof sollte vor allem …", options:["einfach und prägnant sein","möglichst viele Details zeigen","mehrere Farbverläufe haben"], a:0, hint:"Man sieht es nur kurz im Vorbeigehen.", explain:"Prägnanz: Einfache Formen erkennt man am schnellsten."},
+        {type:"truefalse", q:"Eine geschwungene Linie, die durch ein Plakat führt, kann den Blick des Betrachters lenken.", a:true, hint:"Das Auge folgt Linien.", explain:"Richtig: Gute Fortsetzung – das Auge folgt dem Linienverlauf."}
+      ],
+      profi:[
+        {type:"choice", q:"In einer Produktübersicht sind Bilder und Preise gleichmäßig verteilt – man ordnet Preise den falschen Bildern zu. Beste Lösung?", options:["Bild und Preis jeweils auf eine gemeinsame Karte oder Fläche setzen","Preise größer schreiben","Bilder in Graustufen zeigen"], a:0, hint:"Zwei Gesetze helfen zusammen.", explain:"Gemeinsame Region plus Nähe: Jede Karte fasst Bild und Preis eindeutig zusammen."},
+        {type:"choice", q:"Ein Logo nutzt den Weißraum zwischen zwei Buchstaben so, dass ein versteckter Pfeil entsteht. Welches Prinzip?", options:["Figur-Grund (Negativraum)","gemeinsames Schicksal","Symmetrie"], a:0, hint:"Der „leere“ Raum wird zur Figur.", explain:"Figur-Grund: Der Hintergrund wird selbst zur Form."},
+        {type:"truefalse", q:"Ein signalroter Störer auf einem sonst blau-grauen Plakat fällt auf, weil er das Gesetz der Ähnlichkeit bewusst bricht.", a:true, hint:"Was anders aussieht, sticht heraus.", explain:"Richtig: Wer gezielt von der Ähnlichkeit abweicht, erzeugt Aufmerksamkeit."},
+        {type:"choice", q:"Zwei Textspalten stehen so dicht, dass der Spaltenabstand kleiner ist als der Zeilenabstand. Was passiert?", options:["Man liest leicht quer über beide Spalten","Nichts – Abstände sind egal","Die Schrift wirkt größer"], a:0, hint:"Was liegt am nächsten beieinander?", explain:"Nähe: Die Zeilen nebeneinander wirken verbunden – der Spaltenabstand muss deutlich größer sein."},
+        {type:"choice", q:"In einem Diagramm sind alle Punkte gleich gefärbt, gehören aber zu zwei Datenreihen. Was hilft am besten?", options:["Die Punkte jeder Reihe mit einer Linie verbinden","Alle Punkte größer machen","Den Hintergrund dunkler machen"], a:0, hint:"Ein sehr starkes Gesetz …", explain:"Verbundenheit: Linien zeigen sofort, welche Punkte zusammengehören."},
+        {type:"gap", q:"Ein Icon-Set mit gleicher Strichstärke, gleichem Stil und gleicher Größe wirkt wie eine Familie. Das nutzt das Gesetz der ___.", a:["Ähnlichkeit","Aehnlichkeit","Gleichheit"], hint:"Gleich aussehen …", explain:"Gesetz der Ähnlichkeit."},
+        {type:"sort", q:"Sortiere die Abstände in einem typischen Layout – vom kleinsten zum größten.", items:["zwischen Buchstaben","zwischen Zeilen","zwischen Absätzen","zwischen Abschnitten"], hint:"Je enger zusammengehörig, desto kleiner der Abstand.", explain:"Nähe als Ordnungsprinzip: Buchstaben < Zeilen < Absätze < Abschnitte."}
+      ]}
+  ],
+  cheatsheet: [
+    {title:"Die klassischen Gestaltgesetze", rows:[
+      [{fig:"naehe"},"Nähe","Nah beieinander = zusammengehörig.","Abstände, Weißraum, Bildunterschrift nah ans Bild"],
+      [{fig:"aehnlichkeit"},"Ähnlichkeit","Gleiche Farbe, Form, Größe = eine Gruppe.","Einheitliche Buttons, Links, Icons; Störer durch Abweichung"],
+      [{fig:"geschlossenheit"},"Geschlossenheit","Lücken in Formen ergänzen wir.","Logos mit offenen Formen, Rahmen"],
+      [{fig:"kontinuitaet"},"Gute Fortsetzung","Linien sehen wir als durchgehend.","Blickführung, Lesefluss, Leitlinien"],
+      [{fig:"praegnanz"},"Prägnanz (Grundgesetz)","Einfache, klare Formen setzen sich durch.","Piktogramme, Logos, klare Layouts"],
+      [{fig:"figurgrund"},"Figur-Grund","Wir trennen Vordergrund und Hintergrund.","Kontrast, Lesbarkeit, Negativraum"],
+      [{fig:"symmetrie"},"Symmetrie","Gespiegelte Elemente bilden eine Einheit.","Ruhige, ausgewogene Gestaltung"],
+      [{fig:"schicksal"},"Gemeinsames Schicksal","Was sich gleich bewegt, gehört zusammen.","Animationen, Menüs, Hover-Effekte"],
+      [{fig:"erfahrung"},"Erfahrung","Vertrautes erkennen wir auch unvollständig.","Bekannte Symbole, angeschnittene Schrift"]
+    ]},
+    {title:"Ergänzungen nach Stephen Palmer (1990er)", rows:[
+      [{fig:"region"},"Gemeinsame Region","Elemente in einem Bereich gehören zusammen.","Karten, Info-Kästen, Hintergrundflächen"],
+      [{fig:"verbunden"},"Verbundenheit","Verbundene Elemente gehören zusammen – sehr stark.","Diagramme, Prozessschritte, Zeitleisten"]
+    ]},
+    {title:"Merksätze", rows:[
+      ["Grundidee","Das Ganze ist etwas anderes als die Summe seiner Teile (Koffka)."],
+      ["Begründer","Max Wertheimer, Wolfgang Köhler, Kurt Koffka (Berliner Schule, ab 1912)"],
+      ["Für Gestalter","Gesetze können sich verstärken oder gegeneinander arbeiten – du steuerst, welches gewinnt."]
+    ]}
+  ],
+  wrongMsgs: ["Knapp daneben – schau dir den Tipp an!","Fast! Schau noch einmal genau hin.","Kein Problem – auch gute Gestalter:innen schauen zweimal.","Nicht ganz. Du schaffst das!","Noch nicht – lies die Aufgabe nochmal genau."],
+  rightMsgs: ["Richtig! 🎉","Gut gesehen! 👁️","Genau so! ✅","Super gemacht! ⭐","Volltreffer! 🎯"],
+  levelNames: ["Neuling","Entdecker:in","Gestalter:in in Ausbildung","Könner:in","Expert:in","Meister:in","Legende"]
+};
+/* ===================== Ende CONFIG – ab hier Technik ===================== */
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm=s=>String(s).toLowerCase().trim().replace(/\s+/g,' ').replace(/[.!?]$/,'').replace(/(\d)\s+(?=\d{3}\b)/g,'$1').replace(/,/g,'.');
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+const BADGES=[
+  {id:"first",e:"🌱",n:"Erster Treffer",d:"Erste richtige Antwort"},
+  {id:"streak5",e:"🔥",n:"Heiße Serie",d:"5 richtig in Folge"},
+  {id:"streak10",e:"🚀",n:"Unaufhaltsam",d:"10 richtig in Folge"},
+  {id:"perfect",e:"💎",n:"Fehlerfrei",d:"Eine Mission ohne Fehler"},
+  {id:"allBasis",e:"🧩",n:"Fundament",d:"Alle Missionen auf Basis"},
+  {id:"profi",e:"🏆",n:"Profi",d:"Eine Profi-Mission geschafft"},
+  {id:"xp500",e:"⭐",n:"500 XP",d:"500 Erfahrungspunkte"},
+  {id:"master",e:"👑",n:"Meisterstück",d:"Alle Missionen auf allen Stufen"}
+];
+const fresh={xp:0,level:"basis",done:{},badges:{},bestStreak:0};
+let state;try{state={...fresh,...JSON.parse(localStorage.getItem(CONFIG.storageKey)||"{}")}}catch(e){state={...fresh}}
+let streak=0, run=null;
+function save(){try{localStorage.setItem(CONFIG.storageKey,JSON.stringify(state))}catch(e){}updateHud()}
+
+function lvlInfo(xp){const per=100;const l=Math.floor(xp/per)+1;return{l,pct:(xp%per)/per*100,name:CONFIG.levelNames[Math.min(l-1,CONFIG.levelNames.length-1)]}}
+function updateHud(){
+  const i=lvlInfo(state.xp);$("#lvl").textContent=i.l;$("#lvlBar").style.width=i.pct+"%";
+  $("#lvl").parentElement.title="Level "+i.l+" · "+i.name;
+  $("#xp").textContent=state.xp;$("#streak").textContent=streak;
+  $("#badgeCount").textContent=Object.keys(state.badges).length;renderBadges();
+}
+function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("show"),2600)}
+function confetti(n=60){const c=["#d9381e","#2457c5","#f2b705","#16161d","#14855a"];for(let i=0;i<n;i++){const d=document.createElement("i");d.className="confetti";d.style.left=Math.random()*100+"vw";d.style.background=pick(c);d.style.animationDelay=Math.random()*.5+"s";document.body.appendChild(d);setTimeout(()=>d.remove(),2400)}}
+function award(id){if(state.badges[id])return;state.badges[id]=Date.now();const b=BADGES.find(x=>x.id===id);toast("Neues Abzeichen: "+b.e+" "+b.n);confetti(40);save()}
+
+function renderStart(){
+  document.title=CONFIG.title+" · Übungsseite";
+  $("#brand").innerHTML=esc(CONFIG.title)+"<small>"+esc(CONFIG.subject)+"</small>";
+  $("#eyebrow").textContent=CONFIG.subject;$("#title").textContent=CONFIG.title;$("#intro").textContent=CONFIG.intro;
+  $("#roundLen").textContent=CONFIG.roundLength;
+  $("#footer").textContent=[CONFIG.teacher,CONFIG.subject].filter(Boolean).join(" · ");
+  $("#levels").innerHTML=Object.entries(CONFIG.levels).map(([k,v])=>`<button class="level ${state.level===k?'active':''}" data-l="${k}"><b>${v.icon} ${esc(v.name)}</b><span>${esc(v.text)} · +${v.xp} XP</span></button>`).join("");
+  document.querySelectorAll(".level").forEach(b=>b.onclick=()=>{state.level=b.dataset.l;save();renderStart()});
+  $("#missions").innerHTML=CONFIG.missions.map(m=>{const p=state.done[m.id+"-"+state.level]||0;return `<button class="mission" data-m="${m.id}"><span class="mIcon">${m.icon}</span><span><b>${esc(m.title)}</b><small>${esc(m.sub||"")}</small></span><span class="ring" style="--p:${p}" data-t="${p}%"></span></button>`}).join("");
+  document.querySelectorAll(".mission").forEach(b=>b.onclick=()=>startMission(b.dataset.m));
+  $("#cheatTitle").textContent="Spickzettel · "+CONFIG.title;
+  $("#cheat").innerHTML=CONFIG.cheatsheet.map(s=>`<h3>${esc(s.title)}</h3><table>${s.rows.map(r=>`<tr>${r.map(c=>c&&c.fig?`<td class="cf">${FIG[c.fig]||""}</td>`:`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table>`).join("");
+  updateHud();
+}
+function renderBadges(){$("#badges").innerHTML=BADGES.map(b=>`<div class="badge ${state.badges[b.id]?'':'locked'}"><div class="e">${b.e}</div><b>${b.n}</b><small>${b.d}</small></div>`).join("")}
+
+function startMission(id){
+  const m=CONFIG.missions.find(x=>x.id===id);const pool=m[state.level]||[];
+  run={m,qs:shuffle(pool).slice(0,CONFIG.roundLength),i:0,results:[],tries:0,hint:false};
+  $("#game").hidden=false;showQ();$("#game").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function header(){const lv=CONFIG.levels[state.level];return `<div class="gameHead"><div><div class="meta">${run.m.icon} ${esc(lv.name)} · Aufgabe ${run.i+1} von ${run.qs.length}</div><h2>${esc(run.m.title)}</h2></div><button class="btn ghost" id="quit">✕ Beenden</button></div><div class="dots">${run.qs.map((_,k)=>`<i class="${k<run.i?(run.results[k]?'ok':'bad'):k===run.i?'now':''}"></i>`).join("")}</div>`}
+const TYPE={gap:"Lücke füllen",choice:"Auswählen",truefalse:"Richtig oder falsch?",sort:"Sortieren"};
+function showQ(){
+  const q=run.qs[run.i];run.tries=0;run.hint=false;run.sel=null;
+  let body="";
+  if(q.type==="gap"){const parts=esc(q.q).split("___");body=`<div class="prompt">${parts[0]}<input class="blank" id="ans" autocomplete="off" aria-label="Antwort">${parts[1]||""}</div>`}
+  else if(q.type==="choice"){run.order=shuffle(q.options.map((o,k)=>k));body=`<div class="prompt">${esc(q.q)}</div><div class="choices">${run.order.map(k=>`<button class="choice" data-k="${k}">${esc(q.options[k])}</button>`).join("")}</div>`}
+  else if(q.type==="truefalse"){body=`<div class="prompt">${esc(q.q)}</div><div class="choices"><button class="choice" data-k="1">✔ Richtig</button><button class="choice" data-k="0">✘ Falsch</button></div>`}
+  else if(q.type==="sort"){run.cur=shuffle(q.items);if(run.cur.join()===q.items.join())run.cur.reverse();body=`<div class="prompt">${esc(q.q)}</div><div class="sortList" id="sortList"></div>`}
+  $("#game").innerHTML=header()+`<div class="promptCard"><span class="typeTag">${TYPE[q.type]}</span>${q.fig&&FIG[q.fig]?`<div class="fig">${FIG[q.fig]}</div>`:""}${body}</div><div class="feedback" id="fb"></div><div class="actions"><button class="btn" id="hintBtn">💡 Tipp</button><button class="btn primary" id="check">Prüfen</button></div>`;
+  $("#quit").onclick=()=>{$("#game").hidden=true;renderStart()};
+  $("#hintBtn").onclick=()=>{run.hint=true;fb("info","💡 "+esc(q.hint||"Lies die Aufgabe noch einmal genau."))};
+  $("#check").onclick=check;
+  if(q.type==="gap"){const a=$("#ans");a.focus();a.onkeydown=e=>{if(e.key==="Enter")check()}}
+  if(q.type==="choice"||q.type==="truefalse")document.querySelectorAll(".choice").forEach(b=>b.onclick=()=>{document.querySelectorAll(".choice").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");run.sel=+b.dataset.k});
+  if(q.type==="sort")drawSort();
+}
+function drawSort(){$("#sortList").innerHTML=run.cur.map((t,k)=>`<div class="sortItem"><b>${k+1}.</b><span>${esc(t)}</span><button data-k="${k}" data-d="-1" aria-label="nach oben">▲</button><button data-k="${k}" data-d="1" aria-label="nach unten">▼</button></div>`).join("");
+  document.querySelectorAll(".sortItem button").forEach(b=>b.onclick=()=>{const k=+b.dataset.k,j=k+ +b.dataset.d;if(j<0||j>=run.cur.length)return;[run.cur[k],run.cur[j]]=[run.cur[j],run.cur[k]];drawSort()})}
+function fb(cls,html){const el=$("#fb");el.className="feedback "+cls;el.innerHTML=html}
+function isRight(q){
+  if(q.type==="gap"){const v=norm($("#ans").value);if(!v)return null;return q.a.some(x=>norm(x)===v)}
+  if(q.type==="choice"){if(run.sel===null)return null;return run.sel===q.a}
+  if(q.type==="truefalse"){if(run.sel===null)return null;return (run.sel===1)===q.a}
+  if(q.type==="sort")return run.cur.join("|")===q.items.join("|");
+}
+function solution(q){return q.type==="gap"?q.a[0]:q.type==="choice"?q.options[q.a]:q.type==="truefalse"?(q.a?"Richtig":"Falsch"):q.items.join(" → ")}
+function check(){
+  const q=run.qs[run.i];const r=isRight(q);
+  if(r===null){fb("info","Bitte zuerst eine Antwort eingeben oder auswählen.");return}
+  run.tries++;
+  if(r){
+    streak++;state.bestStreak=Math.max(state.bestStreak,streak);
+    let gain=CONFIG.levels[state.level].xp;if(run.tries>1||run.hint)gain=Math.round(gain/2);if(streak>=3)gain+=5;
+    state.xp+=gain;run.results[run.i]=run.tries===1;
+    fb("ok",pick(CONFIG.rightMsgs)+` <span style="float:right">+${gain} XP${streak>=3?" · 🔥 Serie!":""}</span><small>${esc(q.explain||"")}</small>`);
+    award("first");if(streak>=5)award("streak5");if(streak>=10)award("streak10");if(state.xp>=500)award("xp500");
+    $("#xp").parentElement.classList.remove("pop");void $("#xp").offsetWidth;$("#xp").parentElement.classList.add("pop");
+    save();next();
+  }else{
+    streak=0;updateHud();
+    if(run.tries<2){fb("bad",esc(pick(CONFIG.wrongMsgs))+`<small>💡 ${esc(q.hint||"")}</small>`);
+      if(q.type==="choice"||q.type==="truefalse"){document.querySelectorAll(".choice.sel").forEach(b=>{b.classList.add("wrong");b.classList.remove("sel")});run.sel=null}}
+    else{run.results[run.i]=false;fb("bad",`Die Lösung ist: <b>${esc(solution(q))}</b><small>${esc(q.explain||"")}</small>`);
+      if(q.type==="choice"||q.type==="truefalse")document.querySelectorAll(".choice").forEach(b=>{const k=+b.dataset.k;if(q.type==="choice"?k===q.a:(k===1)===q.a)b.classList.add("right")});
+      next()}
+  }
+}
+function next(){const b=$("#check");b.textContent=run.i+1<run.qs.length?"Weiter →":"Auswertung";$("#hintBtn").hidden=true;
+  b.onclick=()=>{run.i++;run.i<run.qs.length?showQ():finish()};b.focus()}
+function finish(){
+  const ok=run.results.filter(Boolean).length,n=run.qs.length,pct=Math.round(ok/n*100);
+  const key=run.m.id+"-"+state.level;state.done[key]=Math.max(state.done[key]||0,pct);
+  if(pct===100)award("perfect");if(state.level==="profi"&&pct>=60)award("profi");
+  if(CONFIG.missions.every(m=>(state.done[m.id+"-basis"]||0)>=60))award("allBasis");
+  if(CONFIG.missions.every(m=>Object.keys(CONFIG.levels).every(l=>(state.done[m.id+"-"+l]||0)>=60)))award("master");
+  save();const stars=pct>=90?3:pct>=60?2:pct>=30?1:0;if(stars>=2)confetti();
+  const msg=stars===3?"Hervorragend!":stars===2?"Gut gemacht!":stars===1?"Ein Anfang – nochmal üben lohnt sich!":"Nicht aufgeben – schau in den Spickzettel und versuch es erneut.";
+  $("#game").innerHTML=`<div class="result"><div class="stars">${"★".repeat(stars)}${"☆".repeat(3-stars)}</div><h2>${msg}</h2><p>${ok} von ${n} beim ersten Versuch richtig · Level ${lvlInfo(state.xp).l} (${esc(lvlInfo(state.xp).name)})</p><div class="actions"><button class="btn primary" id="again">↻ Nochmal</button><button class="btn" id="back">Andere Mission</button></div></div>`;
+  $("#again").onclick=()=>startMission(run.m.id);$("#back").onclick=()=>{$("#game").hidden=true;renderStart();$("#missionSection").scrollIntoView({behavior:"smooth"})};
+}
+$("#cheatBtn").onclick=()=>{const s=$("#cheatSection");s.hidden=!s.hidden;if(!s.hidden)s.scrollIntoView({behavior:"smooth"})};
+$("#resetBtn").onclick=()=>{if(confirm("Wirklich den ganzen Fortschritt löschen?")){state={...fresh};streak=0;save();renderStart()}};
+renderStart();
+</script>
+</body>
+</html>

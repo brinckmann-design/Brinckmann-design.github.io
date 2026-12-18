@@ -340,7 +340,7 @@ function renderGame(){
 function renderFinal(box){
   const letters=ROOMS.map(r=>r.letter);
   if(S.done){
-    box.innerHTML=`<div class="room"><div class="stage" style="background:var(--yel)"><svg viewBox="0 0 600 400"><rect width="600" height="400" fill="#ffc400"/><rect x="200" y="60" width="200" height="300" fill="#111"/><rect x="215" y="75" width="170" height="285" fill="#fff"/><circle cx="360" cy="220" r="10" fill="#e63312"/></svg></div>
+    box.innerHTML=`<div class="room"><div class="stage" style="background:var(--yel)"><svg viewBox="0 0 600 400"><rect width="600" height="400" fill="var(--yel)"/><rect x="200" y="60" width="200" height="300" fill="#111"/><rect x="215" y="75" width="170" height="285" fill="#fff"/><circle cx="360" cy="220" r="10" fill="#e63312"/></svg></div>
       <div class="panel"><span class="law">Geschafft</span><h2>Die Tür ist offen!</h2><p class="q">Lösungswort: GESTALT</p><p>Restzeit: <b>${fmt(teamLeft())}</b> · Tipps genutzt: <b>${Object.values(S.hints).reduce((a,b)=>a+b,0)}</b></p><p class="story">Meldet eurer Lehrkraft das Lösungswort und eure Restzeit.</p><button id="again">Neues Team starten</button></div></div>`;
     $('again').onclick=()=>{const keep={tTeams:S.tTeams,tTimer:S.tTimer,unlocked:S.unlocked};S=Object.assign(fresh(),keep);show('start')};
     return;
@@ -404,6 +404,7 @@ addEventListener('hashchange',()=>{if(location.hash==='#lehrer')show('teacher')}
 :root{--bg:light-dark(#f6f7f9,#16181c);--card:light-dark(#fff,#1f2227);--ink:light-dark(#1f2328,#eceef1);--mute:light-dark(#646a73,#a3a8b0);
  --line:light-dark(#dfe2e7,#353a42);--acc:light-dark(#2f6fed,#6d9bff);--acc-soft:light-dark(#eaf1fe,#1f2a40);--red:#d64545;--r:12px;
  --shadow:0 1px 2px rgba(16,24,40,.05),0 4px 16px rgba(16,24,40,.06)}
+:root{--yel:light-dark(#eef1f6,#262a31);--blue:var(--acc)}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg)}
 h1,h2,h3{font-weight:700;letter-spacing:-.01em;line-height:1.15}
 button,input,select{border-width:1px;border-radius:var(--r)}
@@ -415,10 +416,11 @@ button.red{border-radius:var(--r)}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc)}
 header{border-bottom:1px solid var(--line)}
 .logo{font-weight:700}.logo i{width:12px;height:12px}
+.logo i:nth-child(2){background:light-dark(#b9c0cb,#5a616c)!important}
 #clock{font-weight:700}
 #teamTag{border-radius:999px;font-weight:600}
 #start{background:var(--bg)}
-.hero svg{border-radius:20px;box-shadow:var(--shadow)}
+.hero svg{border-radius:20px;border:1px solid var(--line)}
 .meta{font-weight:600;color:var(--mute)}.meta b{font-weight:700;color:var(--ink)}
 .swatches button{border-radius:50%;border:0}
 .swatches button[aria-pressed=true]{outline:3px solid var(--acc);outline-offset:3px}

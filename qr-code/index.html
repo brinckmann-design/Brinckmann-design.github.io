@@ -147,7 +147,7 @@ body:has(#big:not([hidden])) .lw-help-btn{display:none}
 
         <div id="fTxt">
           <label class="sub-l" for="txt" id="lTxt">Link</label>
-          <textarea id="txt" placeholder="z. B. https://brian19jaeger79-del.github.io/academy/" spellcheck="false"></textarea>
+          <textarea id="txt" placeholder="z. B. https://brinckmann-design.github.io/academy/" spellcheck="false"></textarea>
         </div>
         <div id="fWifi" class="fields" hidden>
           <div><label class="sub-l" for="wssid">Netzname (SSID)</label><input type="text" id="wssid" autocomplete="off" spellcheck="false" placeholder="z. B. TSST-Gast"></div>
@@ -229,9 +229,9 @@ body:has(#big:not([hidden])) .lw-help-btn{display:none}
   <section id="multi" class="multi" hidden>
     <div class="card">
       <label class="l" for="mtxt">Eine Zeile pro Code – Beschriftung und Link mit | trennen (Beschriftung freiwillig)</label>
-      <textarea id="mtxt" rows="7" spellcheck="false" placeholder="Team 1 | https://brian19jaeger79-del.github.io/grand-theft-doener-1/
-Team 2 | https://brian19jaeger79-del.github.io/grand-theft-doener-2/
-Exit Ticket | https://brian19jaeger79-del.github.io/exit-ticket/"></textarea>
+      <textarea id="mtxt" rows="7" spellcheck="false" placeholder="Team 1 | https://brinckmann-design.github.io/escape-room-gestaltgesetze/
+Team 2 | https://brinckmann-design.github.io/gestaltgesetze/
+Exit Ticket | https://brinckmann-design.github.io/exit-ticket/"></textarea>
       <div class="row" style="margin-top:14px">
         <label class="l" style="margin:0">Codes pro Seite</label>
         <div class="chips" id="per"></div>
@@ -551,7 +551,7 @@ function content(){
 function showKind(){
   const k=S.kind;$("#fTxt").hidden=!(k==="link"||k==="text");$("#fWifi").hidden=k!=="wifi";$("#fMail").hidden=k!=="mail";
   $("#lTxt").textContent=k==="text"?"Text oder geheime Botschaft":"Link";
-  $("#txt").placeholder=k==="text"?"z. B. „Das nächste Schloss öffnet sich mit der Jahreszahl auf dem Plakat im Flur.“":"z. B. https://brian19jaeger79-del.github.io/academy/";
+  $("#txt").placeholder=k==="text"?"z. B. „Das nächste Schloss öffnet sich mit der Jahreszahl auf dem Plakat im Flur.“":"z. B. https://brinckmann-design.github.io/academy/";
   $("#wpBox").hidden=S.wsec==="nopass";
 }
 

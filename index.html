@@ -213,6 +213,39 @@ footer p{border-top-color:rgba(255,255,255,.12)}
 .card:hover{box-shadow:0 0 0 1px rgba(216,173,116,.55),0 0 34px -6px rgba(216,173,116,.45),0 26px 44px -20px rgba(0,0,0,.7)}
 @media(prefers-reduced-motion:reduce){.cosmos i,.cosmos .pl svg{animation:none!important}.cosmos .neb{transition:none}}
 
+/* ---------- Kacheln bearbeiten: Stift, Reihenfolge, Bearbeitungsfenster ---------- */
+.pen{position:absolute;top:10px;right:10px;z-index:4;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--chip);border:1px solid var(--line);color:var(--mut);cursor:pointer;transition:transform .2s,background .2s,color .2s}
+.pen svg{width:17px;height:17px}.pen:hover,.pen:focus-visible{background:var(--bronze2);color:var(--navy);transform:scale(1.08)}
+.lehr .card .top{padding-right:34px}
+.arrange{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:-6px 0 18px}
+.arrange [hidden]{display:none}
+.arr-btn{font:700 14px "Nunito Sans",sans-serif;min-height:38px;padding:7px 15px;border-radius:99px;border:1px solid rgba(216,173,116,.45);background:rgba(255,255,255,.08);color:var(--bronze3);cursor:pointer}
+.arr-btn:hover{background:rgba(216,173,116,.25)}.arr-btn.done{background:var(--bronze2);color:var(--navy);border-color:var(--bronze2)}
+.arr-help{color:#c9d3e6;font-size:15px}
+.arranging .card{outline:2px dashed var(--bronze2);outline-offset:3px}
+.arranging .card-link,.arranging .pair{pointer-events:none}.arranging .pen,.arranging .go{display:none}
+.mover{position:relative;z-index:5;display:flex;gap:8px;margin-top:auto}
+.mover button{width:48px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:16px;cursor:pointer}
+.mover button:hover:not(:disabled){background:var(--bronze2);color:var(--navy)}.mover button:disabled{opacity:.3;cursor:default}
+#editor{width:min(560px,94vw);max-height:90vh;padding:0;border:0;border-radius:24px;background:var(--card);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+#editor::backdrop{background:rgba(6,13,24,.6);backdrop-filter:blur(3px)}
+.ed{display:flex;flex-direction:column;gap:14px;padding:24px}
+.ed h3{margin:0;font:600 25px/1.2 Fraunces,Georgia,serif}.ed label{display:flex;flex-direction:column;gap:5px;font-weight:700;font-size:14.5px;color:var(--mut)}
+.ed label small{font-weight:600}
+.ed input,.ed textarea{font:600 16px/1.45 "Nunito Sans",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;resize:vertical}
+.ed input:focus,.ed textarea:focus{outline:3px solid var(--bronze2);outline-offset:0;border-color:transparent}
+#edIcon{width:84px;font-size:26px;text-align:center}
+.ed-emo{display:flex;flex-wrap:wrap;gap:6px}
+.ed-emo button{width:42px;height:42px;font-size:22px;border-radius:12px;border:1px solid var(--line);background:var(--bg);cursor:pointer}.ed-emo button:hover{border-color:var(--bronze)}
+.ed-msg{min-height:1.4em;margin:0;font-weight:700;font-size:14.5px;color:light-dark(#a4460d,#f1b98a)}
+.ed-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.ed-actions span{flex:1}
+.ed-actions button{font:800 15px "Nunito Sans",sans-serif;min-height:44px;padding:9px 18px;border-radius:99px;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--ink)}
+.ed-actions .pri{background:var(--navy);color:#fff;border-color:var(--bronze)}.ed-actions .pri:disabled{opacity:.6;cursor:wait}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;max-width:92vw;padding:12px 20px;border-radius:16px;background:var(--card);border:1px solid var(--bronze2);color:var(--ink);font-weight:700;box-shadow:0 14px 40px rgba(0,0,0,.4)}
+/* 6 Reiter: zwei Zeilen statt seitlichem Scrollen */
+.tabs{grid-template-columns:repeat(3,1fr)}
+@media(max-width:600px){.tabs{display:grid;grid-template-columns:1fr 1fr;overflow:visible}.tabs button{padding:8px 6px;font-size:13.5px;white-space:normal;line-height:1.2}.tabs .n{display:none}}
+
 /* Heimatplanet am Seitenende */
 .ground{position:absolute;left:0;right:0;bottom:0;max-height:100%;height:calc(clamp(360px,38vw,520px) + clamp(560px,60vw,820px));
   background:linear-gradient(180deg,rgba(20,41,77,0) 0,rgba(40,70,140,.85) 25%,#5f8fd2 45%,#9ccdf1 62%,#cdeefb 76%,#eefaff 100%)}
@@ -459,6 +492,16 @@ footer p{border-top:0!important;font-weight:700;background:rgba(15,29,51,.55);-w
 <div class="wrap" style="text-align:center;margin:28px auto 0"><button type="button" onclick="window.LWGate&&LWGate.lock()" style="border:1px solid rgba(216,173,116,.5);background:rgba(255,255,255,.08);color:inherit;border-radius:99px;padding:8px 16px;font:700 14px 'Nunito Sans',system-ui,sans-serif;cursor:pointer;opacity:.8">🔒 Dieses Gerät wieder sperren</button></div>
 <footer class="wrap" aria-hidden="true"></footer>
 <div id="warp" aria-hidden="true"><canvas id="wc"></canvas><div class="dest"><div class="big" id="wIco"></div><div class="lab">Betrete …</div><div class="ttl" id="wTtl"></div></div></div>
+<dialog id="editor" aria-labelledby="edTitle"><form class="ed" onsubmit="return false">
+<h3 id="edTitle">Kachel bearbeiten</h3>
+<label>Name<input id="edName" maxlength="70" autocomplete="off"></label>
+<label><span>Beschreibung <small>(Schildchen mit „ · “ trennen)</small></span><textarea id="edDesc" rows="4" maxlength="400"></textarea></label>
+<label>Symbol (Emoji)<input id="edIcon" maxlength="16" autocomplete="off"></label>
+<div class="ed-emo" id="edEmo" role="group" aria-label="Symbol auswählen"></div>
+<p id="edMsg" class="ed-msg" role="status"></p>
+<div class="ed-actions"><button type="button" id="edReset">Original wiederherstellen</button><span></span><button type="button" id="edCancel">Abbrechen</button><button type="button" id="edSave" class="pri">Speichern</button></div>
+</form></dialog>
+<div id="toast" class="toast" role="status" hidden></div>
 <script src="/lib/tools-config.js"></script>
 <script src="/academy/klassen.js?v=1"></script>
 <script>
@@ -516,6 +559,55 @@ const SECTIONS = [
 
 ];
 
+/* ---------- Kacheln selbst bearbeiten (Stift auf jeder Kachel) ----------
+   Änderungen an Name, Beschreibung, Symbol und Reihenfolge liegen im Lerngalaxie-Script (Aktion acaCfgSet, Schlüssel
+   lw-kacheln-1…8, Base64 in Stücken zu 190 Zeichen) und gelten auf allen Geräten. Ändern geht nur auf einem entsperrten
+   Lehrkraft-Gerät. Ohne Änderungen gilt der Block SECTIONS oben, alphabetisch sortiert.
+   EDIT.t[href] = { n: Name, d: Beschreibung, i: Symbol } · EDIT.o[reiter] = [href, …] */
+const EDIT_KEYS = Array.from({ length: 8 }, (_, i) => "lw-kacheln-" + (i + 1)), EDIT_PART = 190, EDIT_MAX = 40;
+const pack = t => btoa(unescape(encodeURIComponent(t))), unpack = t => decodeURIComponent(escape(atob(t)));
+const teacherToken = () => { try { return localStorage.getItem("lw-teacher") || ""; } catch (e) { return ""; } };
+const TEACH = !!teacherToken(), ORIG = new Map();
+SECTIONS.forEach(s => s.items.forEach(i => { if (!ORIG.has(i.href)) ORIG.set(i.href, { title: i.title, info: i.info || "", icon: i.icon || "✨", iconImg: i.iconImg }); }));
+let EDIT = { t: {}, o: {} }, remoteUsed = EDIT_KEYS.map(() => false), arranging = "", orderBefore = "";
+try { const c = JSON.parse(localStorage.getItem("lw-kacheln") || "null"); if (c && c.t && c.o) EDIT = c; } catch (e) {}
+function applyEdits() {
+  SECTIONS.forEach(s => {
+    s.items.forEach(i => { const o = ORIG.get(i.href), e = EDIT.t[i.href] || {}; i.title = e.n || o.title; i.info = e.d || o.info; i.icon = e.i || o.icon; i.iconImg = e.i ? undefined : o.iconImg; });
+    const ord = EDIT.o[s.id];
+    s.items.sort((a, b) => { if (ord) { const x = ord.indexOf(a.href), y = ord.indexOf(b.href); if (x !== -1 || y !== -1) return (x === -1 ? 1e4 : x) - (y === -1 ? 1e4 : y); } return byTitle(a, b); });
+  });
+}
+async function callTools(body) {
+  if (!window.LW_TOOLS_API) throw new Error("In lib/tools-config.js fehlt die Script-Adresse.");
+  const j = await (await fetch(window.LW_TOOLS_API, { method: "POST", body: JSON.stringify(body) })).json();
+  if (!j.ok) throw new Error(/unknown action/i.test(j.error || "") ? "Das Google-Script muss erst aktualisiert werden (neue Version bereitstellen)." : j.error || "Speichern fehlgeschlagen");
+  return j;
+}
+async function saveEdits() {
+  const text = JSON.stringify(EDIT), packed = pack(text), parts = [];
+  for (let i = 0; i < packed.length; i += EDIT_PART) parts.push(packed.slice(i, i + EDIT_PART));
+  if (parts.length > EDIT_KEYS.length * EDIT_MAX) throw new Error("Zu viele Änderungen gespeichert.");
+  for (let k = 0; k < EDIT_KEYS.length; k++) {
+    const chunk = parts.slice(k * EDIT_MAX, (k + 1) * EDIT_MAX);
+    if (!chunk.length && !remoteUsed[k]) continue;
+    await callTools({ action: "acaCfgSet", token: teacherToken(), k: EDIT_KEYS[k], missionen: chunk });
+    remoteUsed[k] = chunk.length > 0;
+  }
+  try { localStorage.setItem("lw-kacheln", text); } catch (e) {}
+}
+async function loadEdits() {
+  try {
+    const cfg = (await callTools({ action: "acaCfgGet" })).cfg || {}; let text = "";
+    EDIT_KEYS.forEach((k, i) => { const a = cfg[k]; remoteUsed[i] = Array.isArray(a) && a.length > 0; if (remoteUsed[i]) text += a.join(""); });
+    if (text) text = unpack(text);
+    const next = text ? JSON.parse(text) : { t: {}, o: {} };
+    if (!next.t || !next.o || arranging || editor.open || JSON.stringify(next) === JSON.stringify(EDIT)) return;
+    EDIT = next; try { localStorage.setItem("lw-kacheln", JSON.stringify(EDIT)); } catch (e) {}
+    applyEdits(); redraw();
+  } catch (e) {} /* offline oder altes Script: Startseite läuft normal weiter */
+}
+
 /* ---------- Darstellung (muss nicht angepasst werden) ---------- */
 const TINTS = ["#ffe3e0", "#dcebff", "#dff5e8", "#fff2c9", "#ece4ff", "#d9f3f5", "#ffe6cc"];
 const tabs = document.getElementById("tabs"), panels = document.getElementById("panels"), q = document.getElementById("q");
@@ -547,17 +639,77 @@ function card(i, s, showSec) {
     ...(pairEl ? [pairEl] : []),
     el("span", { className: "go", textContent: "Los geht’s", ariaHidden: "true" })
   ]);
+  c.dataset.href = i.href;
+  if (arranging === s.id && !showSec) {
+    const pos = s.items.indexOf(i);
+    c.append(el("div", { className: "mover" }, [["◀", -1, "nach vorne"], ["▶", 1, "nach hinten"]].map(([t, d, l]) =>
+      el("button", { type: "button", textContent: t, ariaLabel: i.title + " " + l + " verschieben", disabled: pos + d < 0 || pos + d >= s.items.length, onclick: () => moveTile(s, i, d) }))));
+  } else if (TEACH) {
+    c.append(el("button", { type: "button", className: "pen", title: "Kachel bearbeiten", ariaLabel: i.title + " bearbeiten", onclick: () => openEditor(i),
+      innerHTML: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>' }));
+  }
   c.style.setProperty("--t", TINTS[(i._k ??= n++) % TINTS.length]);
   return c;
 }
-SECTIONS.forEach(s => s.items.sort(byTitle));
+document.body.classList.toggle("lehr", TEACH);
+SECTIONS.forEach(s => s.items.sort(byTitle).forEach(i => { i._k ??= n++; })); /* Pastellton bleibt beim Bearbeiten gleich */
+applyEdits();
+const arrangeBar = s => el("div", { className: "arrange" }, arranging === s.id ? [
+  el("span", { className: "arr-help", textContent: "Mit ◀ ▶ auf den Kacheln verschieben" }),
+  el("button", { type: "button", className: "arr-btn", textContent: "A–Z sortieren", onclick: () => { if (!confirm("Die eigene Reihenfolge in „" + label(s) + "“ löschen und wieder alphabetisch sortieren?")) return; delete EDIT.o[s.id]; applyEdits(); redraw(); } }),
+  el("button", { type: "button", className: "arr-btn done", textContent: "Fertig", onclick: endArrange })
+] : [el("button", { type: "button", className: "arr-btn", textContent: "⇅ Reihenfolge ändern", onclick: () => { endArrange(); orderBefore = JSON.stringify(EDIT.o); arranging = s.id; redraw(); } })]);
+const panelKids = s => [el("p", { className: "intro", textContent: s.intro || "" }), ...(TEACH ? [arrangeBar(s)] : []), el("div", { className: "grid" + (arranging === s.id ? " arranging" : "") }, s.items.map(i => card(i, s, false)))];
+/* Kacheln neu zeichnen, ohne die Einblend-Animation zu wiederholen */
+function redraw() {
+  SECTIONS.forEach(s => { const p = document.getElementById("p-" + s.id); p.classList.remove("in"); p.replaceChildren(...panelKids(s)); });
+  if (q.value.trim()) q.dispatchEvent(new Event("input"));
+}
+function moveTile(s, i, d) {
+  const a = s.items, x = a.indexOf(i), y = x + d; if (y < 0 || y >= a.length) return;
+  [a[x], a[y]] = [a[y], a[x]]; EDIT.o[s.id] = a.map(k => k.href); redraw();
+  const m = document.querySelectorAll("#p-" + s.id + " .mover")[y], b = m && m.children[d < 0 ? 0 : 1]; if (b) (b.disabled ? m.children[d < 0 ? 1 : 0] : b).focus();
+}
+async function endArrange() {
+  if (!arranging) return; arranging = "";
+  const keep = JSON.stringify(EDIT.o); if (keep === orderBefore) { redraw(); return; }
+  EDIT.o = JSON.parse(orderBefore);
+  await commit(() => { EDIT.o = JSON.parse(keep); }, "Reihenfolge gespeichert.").catch(() => {});
+}
+let toastT = 0;
+function toast(m) { const t = document.getElementById("toast"); t.textContent = m; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 4500); }
+/* Änderung sofort zeigen und speichern – klappt das Speichern nicht, alten Stand zurückholen */
+async function commit(change, okMsg) {
+  const before = JSON.stringify(EDIT); change(); applyEdits(); redraw();
+  try { await saveEdits(); toast("✅ " + okMsg); return ""; }
+  catch (e) { EDIT = JSON.parse(before); applyEdits(); redraw(); const m = /fetch|network|load failed/i.test(e.message) ? "Keine Verbindung zum Google-Script." : e.message; toast("⚠️ Nicht gespeichert: " + m); return m; }
+}
+const editor = document.getElementById("editor"), ed = id => document.getElementById("ed" + id); let editHref = "";
+"🎨 ✏️ 📐 🖌️ 👁️ 🖼️ 📷 💻 🖨️ 🔤 🌈 💡 🧩 🔐 🎯 🏆 🚀 🪐 ⭐ 📚 📝 🎧 🎬 🧪".split(" ").forEach(x => ed("Emo").append(el("button", { type: "button", textContent: x, onclick: () => { ed("Icon").value = x; } })));
+function openEditor(i) {
+  editHref = i.href; ed("Name").value = i.title; ed("Desc").value = i.info || ""; ed("Icon").value = i.icon;
+  ed("Msg").textContent = ""; ed("Save").disabled = false; ed("Reset").hidden = !EDIT.t[i.href];
+  editor.showModal(); ed("Name").focus();
+}
+ed("Cancel").onclick = () => editor.close();
+ed("Save").onclick = async () => {
+  const o = ORIG.get(editHref), name = ed("Name").value.trim(), desc = ed("Desc").value.trim(), ico = ed("Icon").value.trim(), e = {};
+  if (!name) { ed("Msg").textContent = "Bitte einen Namen eingeben."; return; }
+  if (name !== o.title) e.n = name; if (desc && desc !== o.info) e.d = desc; if (ico && ico !== o.icon) e.i = ico;
+  ed("Save").disabled = true; ed("Msg").textContent = "Speichere …";
+  const err = await commit(() => { if (Object.keys(e).length) EDIT.t[editHref] = e; else delete EDIT.t[editHref]; }, "Gespeichert – gilt auf allen deinen Geräten.");
+  if (!err) editor.close(); else { ed("Save").disabled = false; ed("Msg").textContent = "Nicht gespeichert: " + err; }
+};
+ed("Reset").onclick = async () => {
+  if (!confirm("Diese Kachel wirklich auf das Original zurücksetzen? Dein Name, deine Beschreibung und dein Symbol gehen dabei verloren.")) return;
+  ed("Save").disabled = true; ed("Msg").textContent = "Setze zurück …";
+  const err = await commit(() => { delete EDIT.t[editHref]; }, "Kachel ist wieder im Originalzustand.");
+  if (!err) editor.close(); else { ed("Save").disabled = false; ed("Msg").textContent = "Nicht zurückgesetzt: " + err; }
+};
 SECTIONS.forEach(s => {
-  const b = el("button", { role: "tab", id: "tab-" + s.id, onclick: () => { q.value = ""; qClear.hidden = true; qStatus.hidden = true; show(s.id); glideToTabs(); } }, [s.title, el("span", { className: "n", textContent: s.items.length })]);
+  const b = el("button", { role: "tab", id: "tab-" + s.id, onclick: () => { endArrange(); q.value = ""; qClear.hidden = true; qStatus.hidden = true; show(s.id); glideToTabs(); } }, [s.title, el("span", { className: "n", textContent: s.items.length })]);
   tabs.append(b);
-  panels.append(el("section", { className: "panel", id: "p-" + s.id, role: "tabpanel" }, [
-    el("p", { className: "intro", textContent: s.intro || "" }),
-    el("div", { className: "grid" }, s.items.map(i => card(i, s, false)))
-  ]));
+  panels.append(el("section", { className: "panel", id: "p-" + s.id, role: "tabpanel" }, panelKids(s)));
 });
 const sky = document.getElementById("sky");
 for (let j = 0; j < 90; j++) { const z = Math.random(); const st = el("i", { className: z > .85 ? "b" : "" }); const sz = (z * 2.2 + .8).toFixed(1); Object.assign(st.style, { left: Math.random() * 100 + "%", top: Math.random() * 100 + "%", width: sz + "px", height: sz + "px" }); st.style.setProperty("--d", (2 + Math.random() * 4).toFixed(1) + "s"); st.style.setProperty("--dl", (-Math.random() * 5).toFixed(1) + "s"); sky.prepend(st); }
@@ -659,6 +811,7 @@ q.addEventListener("keydown", e => {
   scrollToResults();
 });
 show(location.hash.slice(1));
+loadEdits();
 
 /* ---------- Klänge (Web Audio, keine Dateien nötig) ---------- */
 let ac = null, master, verb, pad = null, sparkleT = null;

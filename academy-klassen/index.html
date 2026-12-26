@@ -199,7 +199,7 @@ function people(code) {
 /* ---------- Zeichnen ---------- */
 function drawTabs() {
   $("tabs").innerHTML = CODES.map((c) => { const n = DATA ? people(c).list.length : null;
-    return `<button class="tab" role="tab" data-c="${c}" aria-selected="${c === CUR}">${esc(KL[c].name)}<small>${esc(KL[c].stufe || "")}${n != null ? " · " + n + " angemeldet" : ""}</small></button>`; }).join("");
+    return `<button class="tab" role="tab" data-c="${c}" aria-selected="${c === CUR}">${esc(KL[c].name)}<small>${[esc(KL[c].stufe || ""), n != null ? n + " angemeldet" : ""].filter(Boolean).join(" · ")}</small></button>`; }).join("");
 }
 function linkCard(code) {
   const K = KL[code], url = linkOf(code);

@@ -132,6 +132,7 @@ Während Claude baut, startet die Lehrkraft parallel in einem NEUEN Chat ihre Le
 Meist im Lerngalaxie-Chat (B4) – dann kennst du Namen, Fächer und Galaxie schon. Satz der Lehrkraft: „Richte mich so ein, dass ich ab jetzt nur noch sagen muss, was ich will.“ Ziel: Künftige Chats brauchen weder Zip noch Erklärungen.
 0. Hat die Lehrkraft schon ihre eigene Lerngalaxie (aus der Lerngalaxie-Vorlage, B4)? Dann im Projekt-Text erwähnen, dass
    die Startseite `index.html` mit dem Block `SECTIONS` die Lerngalaxie ist und neue Seiten dort als Kachel ergänzt werden.
+   Seit Update 1.2: Missionen der Academy stehen in `academy/missionen.js` (nicht mehr in `academy/index.html`), Klassen in `academy/klassen.js`.
 1. Lege die Vorlagen ins Repo `<name>.github.io` in den Ordner `_vorlagen/` (Unterstrich: GitHub Pages veröffentlicht den Ordner nicht,
    solange keine `.nojekyll`-Datei im Repo liegt – sonst ist er zwar erreichbar, enthält aber nichts Geheimes):
    `_vorlagen/uebungsseite/index.html`, `_vorlagen/escape-room/index.html`, `_vorlagen/ANLEITUNG-FUER-CLAUDE.txt`, `_vorlagen/Lerngalaxie-Script.gs`. Committen.

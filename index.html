@@ -192,6 +192,7 @@ body{position:relative}
 .neb.englisch{background:radial-gradient(700px 420px at 15% 20%,rgba(170,110,255,.18),transparent 65%),radial-gradient(600px 400px at 88% 75%,rgba(255,120,200,.10),transparent 65%)}
 .neb.kollegium{background:radial-gradient(700px 420px at 80% 20%,rgba(255,200,110,.16),transparent 65%),radial-gradient(600px 400px at 12% 75%,rgba(216,173,116,.10),transparent 65%)}
 .neb.sonstiges{background:radial-gradient(700px 420px at 20% 20%,rgba(80,220,180,.15),transparent 65%),radial-gradient(600px 400px at 85% 70%,rgba(120,170,255,.10),transparent 65%)}
+.neb.academies{background:radial-gradient(700px 420px at 80% 18%,rgba(255,200,110,.16),transparent 65%),radial-gradient(600px 400px at 12% 72%,rgba(120,170,255,.12),transparent 65%)}
 .neb.search{background:radial-gradient(800px 460px at 50% 20%,rgba(216,173,116,.12),transparent 65%)}
 .cosmos i{position:absolute;border-radius:50%;background:#f6e7cc;opacity:.65;animation:tw var(--d,3s) ease-in-out infinite;animation-delay:var(--dl,0s)}
 .cosmos i.b{box-shadow:0 0 6px 1px rgba(241,217,176,.7)}
@@ -331,7 +332,7 @@ footer p{border-top:0!important;font-weight:700;background:rgba(15,29,51,.55);-w
   </div>
 </header>
 <div class="cosmos" id="cosmos" aria-hidden="true">
-  <div class="neb escape"></div><div class="neb grammatik"></div><div class="neb englisch"></div><div class="neb kollegium"></div><div class="neb sonstiges"></div><div class="neb search"></div>
+  <div class="neb escape"></div><div class="neb grammatik"></div><div class="neb englisch"></div><div class="neb kollegium"></div><div class="neb sonstiges"></div><div class="neb academies"></div><div class="neb search"></div>
   <div class="pl p1" data-k=".22"><svg viewBox="0 0 400 400"><defs>
     <radialGradient id="cP1" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ffe2b8"/><stop offset=".45" stop-color="#d8955a"/><stop offset="1" stop-color="#5a2f3c"/></radialGradient>
     <linearGradient id="cR1" x1="0" x2="1"><stop offset="0" stop-color="#f1d9b0" stop-opacity="0"/><stop offset=".5" stop-color="#f1d9b0" stop-opacity=".75"/><stop offset="1" stop-color="#f1d9b0" stop-opacity="0"/></linearGradient>
@@ -458,6 +459,8 @@ footer p{border-top:0!important;font-weight:700;background:rgba(15,29,51,.55);-w
 <div class="wrap" style="text-align:center;margin:28px auto 0"><button type="button" onclick="window.LWGate&&LWGate.lock()" style="border:1px solid rgba(216,173,116,.5);background:rgba(255,255,255,.08);color:inherit;border-radius:99px;padding:8px 16px;font:700 14px 'Nunito Sans',system-ui,sans-serif;cursor:pointer;opacity:.8">🔒 Dieses Gerät wieder sperren</button></div>
 <footer class="wrap" aria-hidden="true"></footer>
 <div id="warp" aria-hidden="true"><canvas id="wc"></canvas><div class="dest"><div class="big" id="wIco"></div><div class="lab">Betrete …</div><div class="ttl" id="wTtl"></div></div></div>
+<script src="/lib/tools-config.js"></script>
+<script src="/academy/klassen.js?v=1"></script>
 <script>
 {
 /* ======================================================================
@@ -477,11 +480,16 @@ const SECTIONS = [
     { icon: "🖋️", title: "Schreibwerkstatt", info: "KI-Feedback zu Texten von Lernenden (wie FelloFish) · alle Fächer & eigenes Material · getippt oder handschriftlich (Foto) · Ampel-Kriterien, Fehler, nächste Schritte · Lehrkraft-Ansicht mit Notenvorschlag · mit KI-Feedback", href: "/schreibwerkstatt/#lehrer" },
     { icon: "💡", iconImg: "/ideen-board/ideen-icon.png", title: "Ideen-Board", info: "Pinnwand wie Padlet & TaskCards … nur besser! · Spalten, freie Pinnwand mit Verbindungen, Mindmap, Kachel-Wand · Lernende pinnen live per QR-Code mit · Bilder, Links, YouTube, Likes & Kommentare", href: "/ideen-board/" },
     { icon: "🎧", title: "Listening Studio", info: "Hörverstehen finden oder erstellen · echte Aufnahmen (BBC, VOA …) oder eigener KI-Hörtext · A1–C2 · fertiges Arbeitsblatt mit Punkten, Lösung & Notenschlüssel · Drucken/Word · MP3", href: "/hoerverstehen/" },
-    { icon: "🚀", title: "Lerngalaxie Academy (für Lernende)", info: "Die Plattform für Lernende · Escape Rooms, Grammatik, Abi-Training (Text- & Cartoon-Analyse), Listening, Vocab Voyager, Word Fighters · nur Inhalte für Lernende · Link: eure-adresse.github.io/academy", href: "/academy/", link: { t: "📱 QR-Code für den Beamer zeigen", href: "/academy/#qr" } },
     { icon: "📱", title: "QR-Code-Generator", info: "QR-Codes für Links, Texte/Botschaften, WLAN oder E-Mail · Überschrift und Beschriftung · Farben und Verläufe, runde Punkte, eigene Ecken, Rahmen (Scan-mich, Ticket, Escape Room, festlich: Weihnachten, Party, Ostern …) · Emoji, Text oder TSST-Logo in der Mitte · Lesbarkeits-Ampel · Beamer, PNG, SVG, Druckblatt · kostenlos, Codes laufen nie ab", href: "/qr-code/" },
     { icon: "🪧", title: "Statement-Wand", info: "Mini-Präsentation für den Beamer · Statements & Fragen, Meinungslinie, Zwei Seiten, Vier Ecken · Lernende positionieren sich im Raum · weiter mit Pfeiltasten, Presenter oder Wischen · Titelkarte, live ändern, Countdown", href: "/statement-wand/" },
     { icon: "⏱️", title: "Timer", info: "Großer Beamer-Timer · Countdown, Stoppuhr & Abläufe wie Think-Pair-Share · Signale, Fokus-Klang, Vollbild · auch als Mini-Timer auf anderen Seiten einblendbar", href: "/timer/" },
     { icon: "🎰", title: "Der Freiwilligen-Automat", info: "Klassen-Randomizer als Spielautomat & Gruppen-Generator · Klassen anlegen, Joker, Aufgaben-Walze, Timer, Rollen · mit Sound", href: "/randomizer/" },
+  ]},
+  { id: "academies", title: "🏫 Meine Academies", intro: "Die Lerngalaxie Academy für Lernende – für alle oder pro Klasse mit eigenem Link, eigenen Missionen und Fortschritt der Lernenden.", items: [
+    { icon: "🚀", title: "Lerngalaxie Academy (alle Inhalte)", info: "Die Plattform für Lernende · Escape Rooms, Grammatik, Abi-Training (Text- & Cartoon-Analyse), Listening, Vocab Voyager, Word Fighters · nur Inhalte für Lernende · Link: brinckmann-design.github.io/academy", href: "/academy/", link: { t: "📱 QR-Code für den Beamer zeigen", href: "/academy/#qr" } },
+    { icon: "📊", title: "Alle Klassen im Überblick", info: "Links & QR-Codes aller Klassen-Academies · Missionen per Auswahlmenü hinzufügen oder mit ✕ herausnehmen · Lernende melden sich mit Vornamen an (eigenes Gerät oder Schul-iPad) · wer hat was wie lange gemacht, Vocab-Voyager-Fortschritt & Vokabeltests", href: "/academy-klassen/" },
+    /* Pro Klasse eine Kachel – kommt automatisch aus /academy/klassen.js */
+    ...Object.entries(window.ACA_KLASSEN || {}).map(([code, k]) => ({ icon: "🎓", title: "Academy " + k.name, info: (k.stufe || "") + " · eigener Link & QR-Code · Missionen auswählen · Fortschritt der Lernenden", href: "/academy-klassen/#" + code, link: { t: "📱 QR-Code für den Beamer zeigen", href: "/academy-klassen/#" + code + ":qr" } })),
   ]},
   { id: "escape", title: "🔐 Escape Rooms", intro: "Spielbare Escape Rooms mit Teams, Live-Ranking und Lehrkraft-Ansicht.", items: [
     { icon: "🖼", title: "What’s Yours Is Mine", info: "Textanalyse · Guardian „Instagram, an artist and the $100,000 selfies“ · Englisch-LK · 60–90 Minuten · mit KI-Feedback", href: "/whats-yours-is-mine/" },
